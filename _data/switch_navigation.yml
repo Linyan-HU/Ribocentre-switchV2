@@ -1,0 +1,26 @@
+- label: Home
+  path: /
+- label: Riboswitches
+  path: /riboswitches/
+  children:
+    - label: Riboswitches
+      path: /riboswitches/
+    - label: Tandem RS
+      path: /tandom_riboswitches/
+    - label: Orphan RS
+      path: /orphan_riboswitches/
+- label: Download
+  path: /sequences/
+  children:
+    - label: Sequences
+      path: /sequences/
+    - label: Structures
+      path: /structures/
+- label: Binding pockets
+  path: /binding_pockets/
+- label: Applications
+  path: /applications/
+- label: Publications
+  path: /publications/
+- label: Help
+  path: /helps/

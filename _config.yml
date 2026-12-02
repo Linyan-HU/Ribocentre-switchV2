@@ -6,10 +6,10 @@
 # 'jekyll serve'. If you change this file, please restart the server process.
 
 # Site settings
-title: Ribo centre
+title: Ribocentre-switch
 email: rnapuzzles@gzlab.ac.cn
 description: > # this means to ignore newlines until "baseurl:"
-  Ribo centre is a database of ribozymes.
+  A database of riboswitches, their ligands, sequences, structures and binding pockets.
 baseurl: "/Ribocentre-switchV2"
 url: "https://linyan-hu.github.io"
 
@@ -61,3 +61,7 @@ kramdown:
   enable_coderay: false
   parse_block_html: true # default for kramdown is false. This will enable using Markdown links
 
+exclude:
+  - docs/problems_ro/T-box.md
+  - scripts
+  - _preview

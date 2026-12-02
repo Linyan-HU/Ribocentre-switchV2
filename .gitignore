@@ -1,9 +1,10 @@
 .DS_Store
 _site/
+_preview/
 .jekyll-cache/
 .sass-cache/
 .jekyll-metadata
-vendor/
+/vendor/
 node_modules/
 .env
 .env.*

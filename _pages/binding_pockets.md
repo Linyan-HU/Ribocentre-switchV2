@@ -11,67 +11,14 @@ This page shows some of the comparisons of the binding pockets from different ri
 <br>
 <br>
 
-<html>
-<head>
-  <title>Horizontally arranged click buttons</title>
-  <style>
-    /* Button Container Styles */
-    .button-container {
-      display: flex;
-      justify-content: left;
-      align-items: center;
-      height: 50px;
-    }
-    
-    /* button styles */
-    .button {
-      display: block;
-      padding: 10px;
-      font-size:24px;
-      margin-right: 10px;
-      text-align: center;
-      background-color: #efefef;
-      color: #005826;
-      text-decoration: none;
-      border: 1px solid #005826;
-      border-radius: 5px;
-      
-    }
-    
-    
-    /* mouseover button styles */
-    .button:hover {
-      background-color: #999;
-      cursor: pointer;
-    }
-    .header_box {
-    border: none;
-    background: #efefef;
-    font-size:24px
-  }
-  blockquote {
-  margin: 0 0 0p}
-  
+<div class="button-container" hidden markdown="0">
+  <a class="button" href="#Purine_riboswitches_family">Purine riboswitches family</a>
+  <a class="button" href="#SAM_riboswitches_family">SAM riboswitches family</a>
+  <a class="button" href="#Guanidine_riboswitches_family">Guanidine riboswitches family</a>
+  <a class="button" href="#references">References</a>
+</div>
 
-  [id]:target {
-  scroll-margin-top: 80px; /* Adjust to the height of your navigation bar */
-}
-
-  </style>
-</head>
-<body>
-<p id="Purine_riboswitches_family"> </p>
-  <p style="font-size: 16px">Click the buttons to navigate to different sections:</p>
-  <div class="button-container">
-    <a class="button" href="#Purine_riboswitches_family" >Purine riboswitches family</a>
-    <a class="button" href="#SAM_riboswitches_family">SAM riboswitches family</a>
-    <a class="button" href="#Guanidine_riboswitches_family">Guanidine riboswitches family</a>
-  </div>
-</body>
-</html>
-<br><br> 
-        
-<p class="header_box" >Purine riboswitches family</p>
+<p class="header_box" id="Purine_riboswitches_family">Purine riboswitches family</p>
         
 Purine riboswitches family share a similar three-way junction to position highly conserved nucleotides and form a similar ligand-binding site<sup>[<a href="#ref1">1</a>,<a href="#ref3">3</a>,<a href="#ref5">5</a>,<a href="#ref7">7</a>,<a href="#ref9">9</a>]</sup>. Members of purine riboswitches family have altered ligand specificity, wherein some classes sense guanine<sup>[<a href="#ref71">1</a>]</sup>, some classes sense adenine<sup>[<a href="#ref3">3</a>]</sup> and others sense the nucleoside 2’-deoxyguanosine (2’-dG)<sup>[<a href="#ref5">5</a>,<a href="#ref7">7</a>,<a href="#ref9">9</a>]</sup>. Up to now, four classes of riboswitches have atomic-resolution structural models<sup>[<a href="#ref72">2</a>,<a href="#ref4">4</a>,<a href="#ref6">6</a>,<a href="#ref8">8</a>]</sup>, which allow us to find out and reveal the significant nucleotides in the recognition of purine moiety as shown in the figure below. Carrying mutations in the conserved locations of the binding pocket, each member of purine riboswitches family alters the affinity for different purine molecules.
 <div style="width:1000px;display:block;margin:0 auto;border:solid 1px;border-radius:0;">
@@ -89,9 +36,7 @@ Three classes of 2’-dG riboswitches, named 2’-dG-I, 2’-dG-II and 2’-dG-I
 <a href="/downloads/binding_pockets/BP_Purine_riboswitches_family2.pdf" target="_blank" download="BP_Purine_riboswitches_family2.pdf"><button class="btn btn-secondary"><span class="glyphicon glyphicon-download-alt"></span>&nbsp;&nbsp;Download FIGURE</button></a><br><br>   
 </div>           
             
-<p id="SAM_riboswitches_family"> </p>
-<br><br>
-<p class="header_box" >SAM riboswitches family</p>
+<p class="header_box" id="SAM_riboswitches_family">SAM riboswitches family</p>
         
 In the SAM riboswitch family, there are three families with similarities, they are SAM-I, SAM-IV, SAM-I/IV, whose members share a common binding core but have widely divergent peripheral architectures. Structures of these families revealed that S-adenosylmethionine is recognized by features within and surrounding a central four-way junction. Nucleotides crucial for effector binding, along with the secondary structural features in which they are embedded, are nearly invariant within the clan. The structure of the PK-2 subdomain and its relationship to the SAM-binding core was unknown. The SAM-I/IV family lacks the PK-1 subdomain, only having the PK-2 subdomain of the SAM-IV family<sup>[10]</sup>.<br><br>           
             
@@ -127,9 +72,7 @@ As illustrated in the following figure: the binding pockets of SAM-II and SAM-V 
 <a href="/downloads/binding_pockets/BP_SAM_riboswitches_family4.pdf" target="_blank" download="BP_SAM_riboswitches_family4.pdf"><button class="btn btn-secondary"><span class="glyphicon glyphicon-download-alt"></span>&nbsp;&nbsp;Download FIGURE</button></a><br><br>    
 </div>           
             
-<p id="Guanidine_riboswitches_family"> </p>
-<br><br>
-<p class="header_box" >Guanidine riboswitches family</p>
+<p class="header_box" id="Guanidine_riboswitches_family">Guanidine riboswitches family</p>
         
 Among the four identified classes of guanidine riboswitches, the crystal structures of guanidine and class I, II, and III riboswitches have been determined. The guanidine binding sites of the three riboswitches exhibit a number of common features as well as some differences. All involve guanine nucleobases, and in each case two guanidine nitrogen atoms are bonded to O6 and N7 on the Hoogsteen edge. In the guanidine III riboswitch, this occurs twice in the binding site<sup>[15]</sup>. Guanidine is hydrogen bonded to bridging or non-bridging phosphate oxygen atoms in both the guanidine I and II riboswitches, while a 2′-hydroxyl group participates as the sole backbone contact to the ligand in the guanidine III riboswitch<sup>[16-19]</sup>. Lastly, for each riboswitch it is observed that the guanidinium cation is stacked on a nucleobase at a distance of 3.5 Å, consistent with π-cation interactions. In both the guanidine I and II riboswitches the nucleobase is guanine, whereas in the guanidine III riboswitch it is a cytosine.
 <div style="width:800px;display:block;margin:0 auto;border:solid 1px;border-radius:0;">

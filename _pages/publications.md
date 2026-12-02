@@ -125,7 +125,7 @@ permalink: /publications/
   </style>
 </head>
 
-<body onload="showSheet('sheet1')">
+<body>
 <h1 class="post-title" itemprop="name headline">Publications</h1>
     
 This page list the reviews and articles about riboswitches. 
@@ -133,7 +133,7 @@ Click into different sections:
 <br><br><br>
 <div class="form-container">
   <!-- search box -->
-  <input type="text" id="searchBox" placeholder="Search by keyword..." onfocus="showAllSheets()" oninput="searchTables()"><br><br>
+  <input type="text" id="searchBox" placeholder="Search by keyword..."><br><br>
   <select id="downloadOptions">
     <option value="" disabled selected>Select an option</option>
     <option value="/downloads/publications_page/Reviews.xlsx">Reviews</option>
@@ -141,13 +141,13 @@ Click into different sections:
     <option value="/downloads/publications_page/All_tables.xlsx">All tables in this page</option>
   </select>
   <!-- Download button -->
-  <button class="button" onclick="downloadExcel()">Download</button>
+  <button class="button" id="download-table">Download</button>
 </div>
 <br>
   <!-- button -->
   <div class="button-container">
-      <button class="button" onclick="showSheet('sheet1')">Reviews</button>
-      <button class="button" onclick="showSheet('sheet2')">Articles</button>
+      <button class="button" data-sheet="sheet1">Reviews</button>
+      <button class="button" data-sheet="sheet2">Articles</button>
   </div>
         
 <div id="sheet1" class="sheet">
@@ -155,10 +155,10 @@ Click into different sections:
     <table id="reviewtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Year</th>
-        <th onclick="sortTable(1)">Author</th>
-        <th onclick="sortTable(1)">Title</th>
-        <th onclick="sortTable(3)">Journal</th>
+        <th>Year</th>
+        <th>Author</th>
+        <th>Title</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -796,11 +796,11 @@ Click into different sections:
     <table id="researchtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Year</th>
-        <th onclick="sortTable(3)">Riboswitch name</th>
-        <th onclick="sortTable(1)">Author</th>
-        <th onclick="sortTable(2)">Title</th>
-         <th onclick="sortTable(4)">Journal</th>
+        <th>Year</th>
+        <th>Riboswitch name</th>
+        <th>Author</th>
+        <th>Title</th>
+         <th>Journal</th>
         
         
       </tr>
@@ -4331,156 +4331,7 @@ Click into different sections:
     </table>
 </div>       
 
-<script>
-var tables = [];
-    var currentSheet = 'sheet1';
-     $(document).ready(function() {
-    $.noConflict();
-    tables.push($('#reviewtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-    tables.push($('#researchtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-    tables.push($('#rnapretable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-    
-    
-    
-    // Hide the search box for DataTables
-      $('#reviewtable_filter').css('display', 'none');
-      $('#researchtable_filter').css('display', 'none');
-      $('#rnapretable_filter').css('display', 'none');
-       
-      
-      // Show the initial sheet (sheet1) and hide others
-    showSheet('sheet1');
-    hideAllSheetsExcept('sheet1');
-  });
-
-  function sortTable(columnIndex) {
-    // TODO: Add sorting logic based on the columnIndex
-  }
-
-  
-
-function downloadExcel() {
-  var selectElement = document.getElementById('downloadOptions');
-  var selectedValue = selectElement.value;
-
-  // Check if a valid option was selected
-  if (selectedValue !== '') {
-    // Create a temporary link element with the download URL
-    var link = document.createElement('a');
-    link.href = selectedValue;
-    link.download = selectedValue.split('/').pop(); // Set the filename to the last part of the URL
-    document.body.appendChild(link);
-
-    // Trigger a click event on the link to start the download
-    link.click();
-
-    // Remove the link from the DOM
-    document.body.removeChild(link);
-  }
-}
-  
-  
-  function showSheet(sheetId) {
-// add .button.clicked  style in the begining style
-    // Hide the current sheet
-    if (currentSheet) {
-        var currentSheetElement = document.getElementById(currentSheet);
-        currentSheetElement.style.display = 'none';
-    }
-
-    // Show the selected sheet
-    var sheet = document.getElementById(sheetId);
-    sheet.style.display = 'block';
-
-    // Update the current sheet
-    currentSheet = sheetId;
-
-    // Get all buttons
-    var buttons = document.querySelectorAll('.button');
-
-    // Remove clicked class from all buttons
-    buttons.forEach(function(btn) {
-        btn.classList.remove('clicked');
-    });
-
-    // Add clicked class to the clicked button using event.target
-    event.target.classList.add('clicked');
-}
-
-  function hideAllSheetsExcept(sheetId) {
-    var sheets = document.getElementsByClassName('sheet');
-    for (var i = 0; i < sheets.length; i++) {
-      var sheet = sheets[i];
-      if (sheet.id !== sheetId) {
-        sheet.style.display = 'none';
-      }
-    }
-    }
-
-    function showAllSheets() {
-      var sheets = document.getElementsByClassName('sheet');
-      for (var i = 0; i < sheets.length; i++) {
-        sheets[i].style.display = 'block';
-      }
-    }
-
-    function searchTables() {
-      var keyword = $('#searchBox').val().toLowerCase();
-
-      tables.forEach(function(table) {
-        table.search(keyword).draw();
-      });
-      // Filter the sheets based on search results
-    filterSheets();
-  }
-
-  function filterSheets() {
-    var keyword = $('#searchBox').val().toLowerCase();
-    var sheets = document.getElementsByClassName('sheet');
-
-    for (var i = 0; i < sheets.length; i++) {
-      var sheet = sheets[i];
-      var table = tables[i];
-
-      var displaySheet = false;
-
-      table.rows().eq(0).each(function(index) {
-        var row = table.row(index);
-        var rowData = row.data().join(' ').toLowerCase();
-        var display = rowData.includes(keyword) ? '' : 'none';
-        row.nodes().to$().css('display', display);
-
-        if (display !== 'none') {
-          displaySheet = true;
-        }
-      });
-
-      if (displaySheet) {
-        $('#' + sheet.id).show();
-      } else {
-        $('#' + sheet.id).hide();
-      }
-    }
-  }  
-  </script>
+<script defer src="{{ '/js/switch-index.js' | relative_url }}"></script>
         
     </body>
 </html><br><br>

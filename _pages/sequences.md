@@ -67,7 +67,7 @@ Shows the sequence of Riboswitch (Rfam ID for fasta file download). We keep the 
 </style>
 </head>
 <div class="sectiontitle" style="border: 1px solid #C9C9C9; background-color: #fff;">
-<p class="header_box" >Search by sequence<span class="updating-text"> (Continuously updated)</span></p>
+<p class="header_box" id="sequence-search">Search by sequence<span class="updating-text"> (Continuously updated)</span></p>
 <head>
     <title>Sequence search</title>
   </head>
@@ -80,7 +80,7 @@ Shows the sequence of Riboswitch (Rfam ID for fasta file download). We keep the 
             ]'
             rfam="true"
     />
-  <script type="text/javascript" src="https://www.ribocentre.org/js/RNAcentral-sequence-search.js"></script></body>
+  <script type="text/javascript" src="{{ '/js/RNAcentral-sequence-search.js' | relative_url }}"></script></body>
 </div>
 
 <br>

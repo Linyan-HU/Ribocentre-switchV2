@@ -4,15 +4,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <!--<link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl | prepend: site.url}}>-->
-  <link rel="stylesheet" href="/css/main.css">
+  <script src="{{ '/js/ribocentre-theme.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ "/css/main.css" | relative_url }}">
+  <script src="{{ '/assets/vendor/tables/jquery-3.5.1.min.js' | relative_url }}"></script>
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="shortcut icon" type ="image/x-icon" href="{{ site.url }}{{ site.baseurl }}/images/favicon.ico">
+  <link rel="shortcut icon" type ="image/x-icon" href="{{ '/images/favicon.ico' | relative_url }}">
 
 {% if jekyll.environment == 'production' %}
 {% include analytics.html %}
 {% endif %}
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/foldbridge-v2.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/foldbridge-green.css">
+  {% assign asset_v = site.time | date: '%s' %}
+  <link rel="stylesheet" href="{{ '/css/foldbridge-tokens.css' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/foldbridge-style.css' | relative_url }}?v={{ asset_v }}">
+  {% if page.url == '/' %}
+  <link rel="stylesheet" href="{{ '/css/family-statistics.css' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/home-portal.css' | relative_url }}?v={{ asset_v }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/css/ui-icons.css' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/riboswitch.css' | relative_url }}?v={{ asset_v }}">
 </head>

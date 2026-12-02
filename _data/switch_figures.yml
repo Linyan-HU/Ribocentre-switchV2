@@ -1,0 +1,18 @@
+- image: home_page_picture1.svg
+  title: The data processing workflow of THF riboswitch as an example
+  path: /docs/THF/
+- image: home_page_picture2.svg
+  title: Experimentally validated riboswitch classes
+  path: /riboswitches/
+- image: home_page_picture3.svg
+  title: Structure determination and phasing
+  path: /structures/
+- image: home_page_picture4.svg
+  title: Riboswitch components and regulation mechanisms
+  path: /riboswitches/
+- image: home_page_picture5.svg
+  title: Ligand binding in the SAM-I family
+  path: /docs/SAM-I_clan/
+- image: home_page_picture6.svg
+  title: FMN riboswitch ligands
+  path: /docs/FMN/

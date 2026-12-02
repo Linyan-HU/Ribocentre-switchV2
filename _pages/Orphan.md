@@ -387,7 +387,6 @@ glyphicon-download-alt"></span>&nbsp;&nbsp;Download above picture</button></a><b
                  
 
             } );
-        Dnatable.order([[0, 'desc']]).draw();
         } );
    </script>
 <table id="SBtable" class="table-style1" cellspacing="0" width="100%">

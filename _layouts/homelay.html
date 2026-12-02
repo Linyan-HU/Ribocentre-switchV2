@@ -1,20 +1,198 @@
 ---
 layout: default
 ---
+<div class="rc-portal">
+  <!-- Band 1: Deep Emerald Search & Discovery Hero -->
+  <section class="rc-band rc-band-hero" aria-labelledby="hero-title">
+    <div class="rc-band-inner rc-hero-grid">
+      <div class="rc-hero-copy">
+        <h2 id="hero-title">Curated atlas of natural riboswitches</h2>
+        <p class="rc-hero-lead">Explore experimentally validated riboswitch classes from sequence and Rfam family to 3D crystal structure and atomic ligand-binding pocket.</p>
 
-  <div id="homeid" >
-   
-	{{ content }}
-  </div>
-  
+        <form class="rc-hero-search" action="{{ '/search.html' | relative_url }}" method="get" role="search" autocomplete="off">
+          <span class="rc-hero-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5"/></svg>
+          </span>
+          <input type="search" name="q" id="rc-hero-query" placeholder="Search riboswitch, ligand, or Rfam (e.g. TPP, SAM-I, RF00059)…" aria-label="Search riboswitches" aria-autocomplete="list" aria-controls="rc-hero-suggest">
+          <button type="submit" class="rc-hero-submit">Search</button>
+          <div class="rc-hero-suggest" id="rc-hero-suggest" role="listbox" hidden></div>
+        </form>
 
-  <script>
-    // Use JavaScript to detect device type and adjust page zoom
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-      var viewport = document.querySelector('meta[name="viewport"]');
-      viewport.setAttribute('content', 'width=device-width, initial-scale=0.5, maximum-scale=1.0, user-scalable=yes');
-      document.body.style.zoom = "50%";
-    }
-  </script>
+        <div class="rc-hero-examples">
+          <span>Try:</span>
+          <button type="button" class="rc-hero-chip" data-example="TPP">TPP</button>
+          <button type="button" class="rc-hero-chip" data-example="SAM-I">SAM-I</button>
+          <button type="button" class="rc-hero-chip" data-example="FMN">FMN</button>
+          <button type="button" class="rc-hero-chip" data-example="c-di-GMP">c-di-GMP</button>
+          <button type="button" class="rc-hero-chip" data-example="Fluoride">Fluoride</button>
+          <button type="button" class="rc-hero-chip" data-example="RF00059">RF00059</button>
+        </div>
 
+        <p class="rc-hero-metrics">
+          <span><strong>60</strong> riboswitch classes</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>370+</strong> 3D structures</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>51</strong> Rfam families</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>430+</strong> publications</span>
+        </p>
+      </div>
 
+      <section class="rc-specimens rc-hero-stage" aria-labelledby="figures-title">
+        <div class="rc-stage-head">
+          <h3 id="figures-title">Riboswitch overview figures</h3>
+          <div class="rc-plate-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Previous figure"><span class="rc-icon rc-i-arrow-left" aria-hidden="true"></span></button>
+            <span class="rc-plate-counter" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next figure"><span class="rc-icon rc-i-arrow-right" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="rc-plates">{% for figure in site.data.switch_figures %}
+          <figure class="rc-plate"><a href="{{ figure.path | relative_url }}"><img src="{{ '/images/home_page/' | append: figure.image | relative_url }}" alt="{{ figure.title }}" {% unless forloop.first %}loading="lazy"{% endunless %}></a></figure>{% endfor %}
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Band 2: Featured 3D Riboswitch Structures (RCSB PDB style) -->
+  <section class="rc-band rc-band-white" aria-labelledby="featured-title">
+    <div class="rc-band-inner">
+      <div class="rc-section-head">
+        <div>
+          <h2 id="featured-title">Featured riboswitches</h2>
+          <p class="rc-section-sub">Representative 3D crystal structures across major ligand classes</p>
+        </div>
+        <a class="rc-section-more" href="{{ '/riboswitches/' | relative_url }}">Browse all 60 classes →</a>
+      </div>
+
+      <div class="rc-featured-grid">
+        <a class="rc-featured-card" href="{{ '/docs/TPP/' | relative_url }}">
+          <div class="rc-featured-thumb"><img src="{{ '/images/3D/TPP_riboswitch_3D.svg' | relative_url }}" alt="TPP riboswitch 3D structure" loading="lazy"></div>
+          <div class="rc-featured-body">
+            <span class="rc-featured-tag">Cofactors</span>
+            <strong>TPP riboswitch</strong>
+            <p>Thiamin pyrophosphate</p>
+            <span class="rc-featured-meta">RF00059 · 2001</span>
+          </div>
+        </a>
+
+        <a class="rc-featured-card" href="{{ '/docs/c-di-GMP/' | relative_url }}">
+          <div class="rc-featured-thumb"><img src="{{ '/images/3D/c-di-GMP-I_3D.svg' | relative_url }}" alt="c-di-GMP-I riboswitch 3D structure" loading="lazy"></div>
+          <div class="rc-featured-body">
+            <span class="rc-featured-tag">Signaling molecules</span>
+            <strong>c-di-GMP-I riboswitch</strong>
+            <p>Cyclic di-GMP second messenger</p>
+            <span class="rc-featured-meta">RF01051 · 2008</span>
+          </div>
+        </a>
+
+        <a class="rc-featured-card" href="{{ '/docs/Fluoride/' | relative_url }}">
+          <div class="rc-featured-thumb"><img src="{{ '/images/3D/Fluoride_riboswitch_3D.svg' | relative_url }}" alt="Fluoride riboswitch 3D structure" loading="lazy"></div>
+          <div class="rc-featured-body">
+            <span class="rc-featured-tag">Elemental ions</span>
+            <strong>Fluoride riboswitch</strong>
+            <p>Fluoride anion (F⁻)</p>
+            <span class="rc-featured-meta">RF01734 · 2010</span>
+          </div>
+        </a>
+
+        <a class="rc-featured-card" href="{{ '/docs/Glycine/' | relative_url }}">
+          <div class="rc-featured-thumb"><img src="{{ '/images/3D/Glycine_riboswitch_3D.svg' | relative_url }}" alt="Glycine riboswitch 3D structure" loading="lazy"></div>
+          <div class="rc-featured-body">
+            <span class="rc-featured-tag">Amino acids</span>
+            <strong>Glycine riboswitch</strong>
+            <p>Glycine cooperative aptamer</p>
+            <span class="rc-featured-meta">RF00504 · 2004</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Core Database Resources (UniProt / Rfam style directory) -->
+  <section class="rc-band rc-band-tint" aria-labelledby="resources-title">
+    <div class="rc-band-inner">
+      <div class="rc-section-head">
+        <div>
+          <h2 id="resources-title">Database resources</h2>
+          <p class="rc-section-sub">Navigate riboswitches by structure, sequence, mechanism, or engineering application</p>
+        </div>
+        <a class="rc-section-more" href="{{ '/sequences/#sequence-search' | relative_url }}">Sequence search →</a>
+      </div>
+
+      <div class="rc-resource-grid">
+        <a class="rc-resource-item" href="{{ '/riboswitches/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Riboswitch Catalogue</strong><span>60 classes</span></div>
+            <p>Validated riboswitch families grouped by ligand class with links to detail pages.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/structures/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>3D Structures</strong><span>370+ PDBs</span></div>
+            <p>Experimental X-ray, NMR, and cryo-EM entries with resolution and structural folds.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/binding_pockets/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Binding Pockets</strong><span>Ligand contacts</span></div>
+            <p>Atomic-level RNA–ligand recognition motifs, hydrogen bonding, and metal coordination.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/sequences/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c4 0 4 10 8 10s4-10 8-10"/><path d="M4 17c4 0 4-10 8-10s4 10 8 10"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Sequences &amp; Rfam</strong><span>51 families</span></div>
+            <p>Download Rfam family alignments or query RNA sequences via RNAcentral search.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/tandom_riboswitches/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Tandem &amp; Orphan</strong><span>Composite classes</span></div>
+            <p>Tandem riboswitch architectures and candidate orphan motifs awaiting ligand assignment.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/applications/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Applications &amp; Papers</strong><span>430+ papers</span></div>
+            <p>Engineered riboswitch biosensors, gene-regulation tools, and curated literature.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Interactive Database Statistics -->
+  <section class="rc-band rc-band-white" aria-label="Database statistics">
+    <div class="rc-band-inner">
+      {% include family-statistics.html %}
+    </div>
+  </section>
+
+  <!-- Band 5: About & Citation -->
+  {{ content }}
+</div>
+<script defer src="{{ '/js/home-portal.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

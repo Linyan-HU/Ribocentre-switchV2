@@ -5,195 +5,18 @@ excerpt: "Riboswitches: A riboswitch database"
 sitemap: True
 permalink: /riboswitches/
 ---
-<html lang="en">
-<head>
-<!--set sort order in table header begin-->
-<meta http-equiv="Content-type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-  <title>Ribozyme applications</title>
-  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
-  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.dataTables.min.css">
-
-  <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.js"></script>
-  <script type="text/javascript" src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-  <!--set sort order in table header finish-->
-  <style>
-    .header_box {
-    border: none;
-    background: #efefef;
-    font-size:24px
-  }
-  h2{
-    font-size:20px;
-    font-weight: bold;
-  }
-/* Button Container Styles */
-    .button-container {
-      display: flex;
-      justify-content: left;
-      align-items: center;
-      height: 50px;
-      overflow:auto
-    }
-    /* Button Style */
-    .button {
-      display: block;
-      padding: 10px;
-      margin-right: 10px;
-      text-align: center;
-      background-color: #efefef;
-      color: #005826;
-      text-decoration: none;
-      font-size: 16px;
-      border: 1px solid #005826;
-      border-radius: 5px;
-    }
-    /* Mouse Hover Style */
-    .button:hover {
-      background-color: #999;
-      cursor: pointer;
-    }
-    /* 样式表格 */
-.table-style1 {
-        border: 2px solid #ffffff;
-        border: 2px solid #ffffff;
-		    border: 2px solid #ffffff;
-		    border-radius: 5px;
-		    background-color: #fff;
-		    border-radius: 5px;
-        }
-		  .table-style1 th {
-        background-color: #005826;
-        background-color: #005826;
-        background-color: #005826;
-        color: rgba(255,255,255,0.9);
-		    cursor: pointer;
-        }
-		  .table-style1 td {
-		    background-color: #ffffff;
-		    background-color: #f9f9f9;
-		    background-color: #f9f9f9;
-		    }		
-		  .table-style1 th, .table-style1 td {
-		  padding: 10px 10px;
-		}
-    table.dataTable.no-footer {
-  border-bottom: 1px solid rgba(0, 0, 0, 0);
-}
-    /* 隐藏所有 sheet */
-    .sheet {
-      display: none;
-      overflow:auto
-    }
-    /* Style the search box */
-  #searchBox {
-    padding: 10px;
-    font-size: 16px;
-    border: 2px solid #ccc;
-    border-radius: 4px;
-    width: 300px;
-  }
-  /* Style the search box when it has focus */
-  #searchBox:focus {
-    outline: none;
-    border-color: #2354C4;
-  }
-  /* Style the placeholder text */
-  #searchBox::placeholder {
-    font-size: 16px;
-  }
-  /* 搜索框和下载框水平布局 */
-    .form-container {
-      display: flex;
-      align-items: center;
-      overflow:auto
-    }
-    .form-container input {
-      margin-right: 10px;
-    }
-    /* 下载框位置设置 */
-    .form-container select {
-      margin-left: auto;
-      padding: 10px;
-      font-size: 16px;
-      border: 2px solid #ccc;
-      border-radius: 4px;
-      width: 300px;
-    }
-    .button.clicked {
-    background-color: #999;
-}
-
-  </style>
-</head>
-
-<body onload="showSheet('sheet1')">
-<h1 class="post-title" itemprop="name headline">Riboswitches</h1>
-    
-Riboswitches are structured noncoding RNA domains which are typically embedded in messenger RNAs in many bacteria, where they monitor the concentrations of their target ligands and regulate gene expression accordingly. Typically, riboswitches are composed of two parts: an aptamer that senses the target ligand and an expression platform that directly interfaces with components of the cell that affect gene expression.
-In the past 20 years, more than 55 riboswitch classes have been experimentally validated and the ligands they sense comprise a diverse list of biologically relevant compounds including fundamental metabolites derived from RNA nucleotides or their precursors, amino acid, elemental ions and et al. 
-The database also incorporates the T-box to exemplify the sophisticated mechanisms of tRNA recognition in Gram-positive bacteria. Nevertheless, it is important to note that the database does not encompass all conceivable categories, including notable examples like RNA thermometers, pH-responsive elements, ATP-sensing leader mRNAs, and others. For more detailed information about each riboswitch, please browse the table below and click on each riboswitch name.
-<br><br>
-        
-<p class="header_box" >Statistical information </p>
-<p>Classification of experimentally validated riboswitches. The plotted data correspond to the types of riboswitches according to the biochemical category of their cognate ligand.This panel was adapted from Ron Breaker (Salvail,H. and Breaker,R.R. Curr. Biol. 2023) </p>
-<img src="/images/riboswitches/Classification_of_Riboswitches.svg" alt="drawing" style="width:1000px;display:block;margin:0 auto;border:solid 1px;border-radius:0;" class="img-responsive">
-<div style="display: flex; justify-content: center;">
-<a href="/downloads/riboswitches_page/Classification_of_Riboswitches.pdf" target="_blank" download="Classification_of_Riboswitches.pdf"><button class="btn btn-secondary"><span class="glyphicon glyphicon-download-alt"></span>&nbsp;&nbsp;Download FIGURE</button></a>   
-</div>
-<br>
-<p class="header_box" >Detail information</p>
-
-        
-This section lists all the experimentally validated riboswitches.
-<br><br>
-<div class="form-container">
-  <!-- 搜索框 -->
-  <input type="text" id="searchBox" placeholder="Search by keyword..." onfocus="showAllSheets()" oninput="searchTables()"><br><br>
-  <select id="downloadOptions">
-    <option value="" disabled selected>Select an option</option>
-    <option value="/downloads/riboswitches_page/Cofactors.xlsx">Cofactors</option>
-    <option value="/downloads/riboswitches_page/RNA_derivatives.xlsx">RNA derivatives</option>
-    <option value="/downloads/riboswitches_page/RNA_precursors.xlsx">RNA precursors</option>
-    <option value="/downloads/riboswitches_page/Signaling_molecules.xlsx">Signaling molecules</option>
-    <option value="/downloads/riboswitches_page/Elemental_ions.xlsx">Elemental ions</option>
-    <option value="/downloads/riboswitches_page/Amino_acids.xlsx">Amino acids</option>
-    <option value="/downloads/riboswitches_page/Sugars.xlsx">Sugars</option>
-    <option value="/downloads/riboswitches_page/Others.xlsx">Others</option>
-    <option value="/downloads/riboswitches_page/T-box.xlsx">T-box</option>
-    <option value="/downloads/riboswitches_page/All_tables.xlsx">all table in this page </option>
-  </select>
-  <!-- Download button -->
-  <button class="button" onclick="downloadExcel()">Download</button>
-</div>
-<br>
-  <!-- 按钮 -->
-  <div class="button-container">
-      <button class="button" onclick="showSheet('sheet1')">Cofactors</button>
-      <button class="button" onclick="showSheet('sheet2')">RNA derivatives</button>
-      <button class="button" onclick="showSheet('sheet3')">RNA precursors</button>
-      <button class="button" onclick="showSheet('sheet4')">Signaling molecules</button>
-      <button class="button" onclick="showSheet('sheet5')">Elemental ions</button>
-      <button class="button" onclick="showSheet('sheet6')">Amino acids</button>
-      <button class="button" onclick="showSheet('sheet7')">Sugars</button>
-      <button class="button" onclick="showSheet('sheet8')">Others</button>
-      <button class="button" onclick="showSheet('sheet9')">T-box</button>
-  </div>
-        
-<div id="sheet1" class="sheet">
-    <h2>Cofactors</h2>
-    <table id="cfttable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<h1>Riboswitch catalogue</h1>
+<p>Browse by ligand category or search for a name, ligand or Rfam accession.</p>
+<form class="rc-catalog-tools" id="catalogue-tools" hidden>
+  <label>Search entries <input type="search" placeholder="Name, ligand or Rfam ID"></label>
+  <label>Ligand category <select><option value="">All categories</option>{% for category in site.data.switch_catalogue.groups %}<option>{{ category }}</option>{% endfor %}</select></label>
+  <output aria-live="polite"></output>
+</form>
+<div class="rc-table-scroll" role="region" aria-label="Riboswitch catalogue" tabindex="0">
+<table class="table-style1 rc-family-table" id="switch-catalogue">
+<thead><tr><th scope="col"><button class="rs-sort" type="button">Name <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th><th scope="col"><button class="rs-sort" type="button">Ligand <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th><th scope="col"><button class="rs-sort" type="button">Description <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th><th scope="col"><button class="rs-sort" type="button">Discovery <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th><th scope="col"><button class="rs-sort" type="button">Rfam name <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th><th scope="col"><button class="rs-sort" type="button">Rfam ID <span class="rc-icon rc-i-sort" aria-hidden="true"></span></button></th></tr></thead>
+<tbody data-category="Cofactors">
+<tr><th colspan="6" scope="rowgroup">Cofactors</th></tr>
         
       <tr>
         <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Cobalamine" target="_blank"><b>AdoCbl</b></a></td>
@@ -398,23 +221,8 @@ RF00174</td>
 
             
 	</tbody>
-    </table>
-</div>        
-
-<div id="sheet2" class="sheet">
-    <h2>RNA derivatives</h2>
-    <table id="rnadetable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="RNA derivatives">
+<tr><th colspan="6" scope="rowgroup">RNA derivatives</th></tr>
         
         <tr>
             <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Xanthine" target="_blank"><b>Xanthine-I</b></a></td>
@@ -497,23 +305,8 @@ RF00174</td>
 
             
 	</tbody>
-    </table>
-</div>       
-
-<div id="sheet3" class="sheet">
-    <h2>RNA precursors</h2>
-    <table id="rnapretable" class="table-style1">
-    <thead>
-      <tr>
-        <th onclick="sortTable(0)">name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="RNA precursors">
+<tr><th colspan="6" scope="rowgroup">RNA precursors</th></tr>
         
       <tr>
         <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Adenine" target="_blank"><b>Adenine</b></a></td>
@@ -576,23 +369,8 @@ RF00174</td>
 
             
       </tbody>
-    </table>
-</div>       
-        
-<div id="sheet4" class="sheet">
-    <h2>Signaling molecules</h2>
-    <table id="smtable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="Signaling molecules">
+<tr><th colspan="6" scope="rowgroup">Signaling molecules</th></tr>
         
        <tr>
          <td name="td0"><a href="https://ribocentre-switch.github.io/docs/c-AMP-GMP" target="_blank"><b>c-AMP-GMP</b></a></td>
@@ -663,23 +441,8 @@ RF03170</td>
 
             
       </tbody>
-    </table>
-</div>
-
-<div id="sheet5" class="sheet">
-    <h2>Elemental ions</h2>
-    <table id="eletable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="Elemental ions">
+<tr><th colspan="6" scope="rowgroup">Elemental ions</th></tr>
         
       <tr>
          <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Fluoride" target="_blank"><b>Fluoride</b></a></td>
@@ -772,23 +535,8 @@ RF03170</td>
 
             
       </tbody>
-    </table>
-</div>
-
-<div id="sheet6" class="sheet">
-    <h2>Amino acids</h2>
-    <table id="amintable" class="table-style1">
-     <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="Amino acids">
+<tr><th colspan="6" scope="rowgroup">Amino acids</th></tr>
         
       <tr>
          <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Glycine" target="_blank"><b>Glycine</b></a></td>
@@ -827,23 +575,8 @@ RF03170</td>
       </tr>
             
       </tbody>
-    </table>
-</div>        
-
-<div id="sheet7" class="sheet">
-    <h2>Sugars</h2>
-    <table id="sugtable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="Sugars">
+<tr><th colspan="6" scope="rowgroup">Sugars</th></tr>
         
       <tr>
          <td name="td0"><a href="https://ribocentre-switch.github.io/docs/GlcN6P" target="_blank"><b>GlcN6P</b></a></td>
@@ -856,23 +589,8 @@ RF03170</td>
 
             
       </tbody>
-    </table>
-</div>        
-        
-<div id="sheet9" class="sheet">
-    <h2>T-box</h2>
-    <table id="tboxtable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="T-box">
+<tr><th colspan="6" scope="rowgroup">T-box</th></tr>
             
       <tr>
         <td name="td0"><a href="https://ribocentre-switch.github.io/docs/T-box" target="_blank"><b>T-box</b></a></td>
@@ -885,23 +603,8 @@ RF03170</td>
 
                 
       </tbody>
-    </table>
-</div>
-
-<div id="sheet8" class="sheet">
-    <h2>Others</h2>
-    <table id="othtable" class="table-style1">
-      <thead>
-      <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">Ligand</th>
-        <th onclick="sortTable(2)">Description</th>
-        <th onclick="sortTable(3)">Discovery</th>
-        <th onclick="sortTable(4)">Rfam-name</th>
-        <th onclick="sortTable(5)">Rfam-ID</th>
-      </tr>
-      </thead>
-      <tbody>
+<tbody data-category="Others">
+<tr><th colspan="6" scope="rowgroup">Others</th></tr>
         
       <tr>
          <td name="td0"><a href="https://ribocentre-switch.github.io/docs/Azaaromatic" target="_blank"><b>Azaaromatic</b></a></td>
@@ -949,201 +652,37 @@ RF03170</td>
       </tr>
             
       </tbody>
-    </table>
-</div>        
-                
-<script>
-  var tables = [];
-    var currentSheet = 'sheet1';
-     $(document).ready(function() {
-    $.noConflict();
-    tables.push($('#cfttable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
+</table></div>
+<h2>Catalogue downloads</h2>
 
-    tables.push($('#rnadetable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
+<div class="rs-downloads" markdown="0">
+  <label>Spreadsheet
+    <select id="downloadOptions">
+      <option value="" disabled selected>Select an option</option>
+      <option value="/downloads/riboswitches_page/Cofactors.xlsx">Cofactors</option>
+      <option value="/downloads/riboswitches_page/RNA_derivatives.xlsx">RNA derivatives</option>
+      <option value="/downloads/riboswitches_page/RNA_precursors.xlsx">RNA precursors</option>
+      <option value="/downloads/riboswitches_page/Signaling_molecules.xlsx">Signaling molecules</option>
+      <option value="/downloads/riboswitches_page/Elemental_ions.xlsx">Elemental ions</option>
+      <option value="/downloads/riboswitches_page/Amino_acids.xlsx">Amino acids</option>
+      <option value="/downloads/riboswitches_page/Sugars.xlsx">Sugars</option>
+      <option value="/downloads/riboswitches_page/Others.xlsx">Others</option>
+      <option value="/downloads/riboswitches_page/T-box.xlsx">T-box</option>
+      <option value="/downloads/riboswitches_page/All_tables.xlsx">All tables in this page</option>
+    </select>
+  </label>
+  <button class="btn" type="button" id="download-table" disabled><span class="rc-icon rc-i-download" aria-hidden="true"></span> Download</button>
+</div>
 
-    tables.push($('#rnapretable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#smtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#eletable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-
-    
-    tables.push($('#amintable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#sugtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#tboxtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#othtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    
-    
-    // Hide the search box for DataTables
-      $('#cfttable_filter').css('display', 'none');
-      $('#rnadetable_filter').css('display', 'none');
-      $('#rnapretable_filter').css('display', 'none');
-       $('#smtable_filter').css('display', 'none');
-      $('#eletable_filter').css('display', 'none');
-      $('#amintable_filter').css('display', 'none');
-      $('#sugtable_filter').css('display', 'none');
-      $('#tboxtable_filter').css('display', 'none');
-      $('#othtable_filter').css('display', 'none');
-      
-      // Show the initial sheet (sheet1) and hide others
-    showSheet('sheet1');
-    hideAllSheetsExcept('sheet1');
-  });
-
-  function sortTable(columnIndex) {
-    // TODO: Add sorting logic based on the columnIndex
-  }
-
-  
-
-function downloadExcel() {
-  var selectElement = document.getElementById('downloadOptions');
-  var selectedValue = selectElement.value;
-
-  // Check if a valid option was selected
-  if (selectedValue !== '') {
-    // Create a temporary link element with the download URL
-    var link = document.createElement('a');
-    link.href = selectedValue;
-    link.download = selectedValue.split('/').pop(); // Set the filename to the last part of the URL
-    document.body.appendChild(link);
-
-    // Trigger a click event on the link to start the download
-    link.click();
-
-    // Remove the link from the DOM
-    document.body.removeChild(link);
-  }
-}
-	
-	
-	function showSheet(sheetId) {
-    // Hide the current sheet
-    if (currentSheet) {
-        var currentSheetElement = document.getElementById(currentSheet);
-        currentSheetElement.style.display = 'none';
-    }
-
-    // Show the selected sheet
-    var sheet = document.getElementById(sheetId);
-    sheet.style.display = 'block';
-
-    // Update the current sheet
-    currentSheet = sheetId;
-
-    // Get all buttons
-    var buttons = document.querySelectorAll('.button');
-
-    // Remove clicked class from all buttons
-    buttons.forEach(function(btn) {
-        btn.classList.remove('clicked');
-    });
-
-    // Add clicked class to the clicked button using event.target
-    event.target.classList.add('clicked');
-}
-
-  function hideAllSheetsExcept(sheetId) {
-    var sheets = document.getElementsByClassName('sheet');
-    for (var i = 0; i < sheets.length; i++) {
-      var sheet = sheets[i];
-      if (sheet.id !== sheetId) {
-        sheet.style.display = 'none';
-      }
-    }
-    }
-
-    function showAllSheets() {
-      var sheets = document.getElementsByClassName('sheet');
-      for (var i = 0; i < sheets.length; i++) {
-        sheets[i].style.display = 'block';
-      }
-    }
-
-    function searchTables() {
-      var keyword = $('#searchBox').val().toLowerCase();
-
-      tables.forEach(function(table) {
-        table.search(keyword).draw();
-      });
-      // Filter the sheets based on search results
-    filterSheets();
-  }
-
-  function filterSheets() {
-    var keyword = $('#searchBox').val().toLowerCase();
-    var sheets = document.getElementsByClassName('sheet');
-
-    for (var i = 0; i < sheets.length; i++) {
-      var sheet = sheets[i];
-      var table = tables[i];
-
-      var displaySheet = false;
-
-      table.rows().eq(0).each(function(index) {
-        var row = table.row(index);
-        var rowData = row.data().join(' ').toLowerCase();
-        var display = rowData.includes(keyword) ? '' : 'none';
-        row.nodes().to$().css('display', display);
-
-        if (display !== 'none') {
-          displaySheet = true;
-        }
-      });
-
-      if (displaySheet) {
-        $('#' + sheet.id).show();
-      } else {
-        $('#' + sheet.id).hide();
-      }
-    }
-  }  
-  </script>
-        
-    </body>
-</html><br><br>
-        
+<details class="rc-topic" markdown="0">
+  <summary>Classification and scope</summary>
+  <div class="rc-topic-body">
+    <p>Riboswitches are structured noncoding RNA domains which are typically embedded in messenger RNAs in many bacteria, where they monitor the concentrations of their target ligands and regulate gene expression accordingly. Typically, riboswitches are composed of two parts: an aptamer that senses the target ligand and an expression platform that directly interfaces with components of the cell that affect gene expression. In the past 20 years, more than 55 riboswitch classes have been experimentally validated and the ligands they sense comprise a diverse list of biologically relevant compounds including fundamental metabolites derived from RNA nucleotides or their precursors, amino acid, elemental ions and et al. The database also incorporates the T-box to exemplify the sophisticated mechanisms of tRNA recognition in Gram-positive bacteria. Nevertheless, it is important to note that the database does not encompass all conceivable categories, including notable examples like RNA thermometers, pH-responsive elements, ATP-sensing leader mRNAs, and others. For more detailed information about each riboswitch, please browse the table above and click on each riboswitch name.</p>
+    <p>Classification of experimentally validated riboswitches. The plotted data correspond to the types of riboswitches according to the biochemical category of their cognate ligand. This panel was adapted from Ron Breaker (Salvail, H. and Breaker, R.R. Curr. Biol. 2023).</p>
+    <img src="/images/riboswitches/Classification_of_Riboswitches.svg" alt="Classification of Riboswitches" style="width:1000px;display:block;margin:0 auto;border:solid 1px;border-radius:0;" class="img-responsive">
+    <div style="display: flex; justify-content: center; margin-top: 14px;">
+      <a href="/downloads/riboswitches_page/Classification_of_Riboswitches.pdf" target="_blank" download="Classification_of_Riboswitches.pdf"><button class="btn btn-secondary" type="button"><span class="rc-icon rc-i-download"></span>&nbsp;&nbsp;Download FIGURE</button></a>
+    </div>
+  </div>
+</details>
+<script defer src="{{ '/js/switch-catalogue.js' | relative_url }}"></script>

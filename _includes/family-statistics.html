@@ -1,0 +1,87 @@
+{% assign catalogue = site.data.switch_catalogue %}
+<section class="rc-paper-panel rc-stats" id="statistics" aria-labelledby="stats-title">
+  <header class="rc-stats-head">
+    <div class="rc-stats-heading">
+      <h2 id="stats-title">Database statistics</h2>
+      <p class="rc-stats-summary" role="status">
+        Currently covers <strong data-total="entries">{{ catalogue.rows.size }}</strong> catalogue entries across
+        <strong data-total="groups">{{ catalogue.groups.size }}</strong> ligand categories, linked to
+        <strong data-total="rfam">{{ catalogue.rfam_count }}</strong> Rfam accessions and
+        <strong data-total="pages">{{ catalogue.page_count }}</strong> detail pages.
+      </p>
+    </div>
+    <button type="button" class="rc-stats-link-btn rc-stats-reset" data-action="reset" hidden>Reset filter</button>
+  </header>
+
+  <div class="rc-stats-interactive" hidden>
+    <div class="rc-stats-plots">
+      <section class="rc-stats-plot rc-stats-plot-timeline" aria-labelledby="stats-year-title">
+        <div class="rc-plot-head">
+          <h3 id="stats-year-title">Discovery year</h3>
+          <div class="rc-plot-meta">
+            <span class="rc-plot-readout" aria-live="polite"></span>
+            <button type="button" class="rc-unlisted-chip" data-year-unlisted hidden></button>
+          </div>
+        </div>
+        <div class="rc-year-chart">
+          <div class="rc-year-yaxis" aria-hidden="true"></div>
+          <div class="rc-year-canvas">
+            <div class="rc-year-grid" aria-hidden="true"></div>
+            <div class="rc-year-bars" role="group" aria-label="Filter by discovery year"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rc-stats-plot rc-stats-plot-categories" aria-labelledby="stats-cat-title">
+        <div class="rc-plot-head">
+          <h3 id="stats-cat-title">Ligand category</h3>
+          <span class="rc-plot-meta rc-cat-readout" aria-live="polite">Entries (share)</span>
+        </div>
+        <div class="rc-pie-layout">
+          <svg viewBox="0 0 200 200" class="rc-pie-svg" role="img" aria-label="Distribution of riboswitches by ligand category"></svg>
+          <div class="rc-cat-list" role="group" aria-label="Filter by ligand category"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="rc-stats-records-wrap">
+    <details class="rc-stats-records">
+      <summary>
+        <span>Catalogue records</span>
+        <span class="rc-records-count">({{ catalogue.rows.size }})</span>
+      </summary>
+      <div class="rc-stats-table" role="region" aria-label="Catalogue records" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Discovery year</th>
+              <th scope="col">Ligand category</th>
+              <th scope="col">Ligand</th>
+              <th scope="col">Rfam accessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in catalogue.rows %}
+            <tr data-rfam="{{ row.rfam | join: ' ' }}">
+              <td><a href="{{ row.path | relative_url | escape }}">{{ row.name | escape }}</a></td>
+              <td>{{ row.year }}</td>
+              <td>{{ row.category | escape }}</td>
+              <td>{{ row.ligand | escape }}</td>
+              <td>{% if row.rfam.size > 0 %}{{ row.rfam | join: ', ' }}{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <button type="button" class="rc-stats-link-btn rc-stats-export" data-action="export">Export CSV</button>
+  </div>
+
+  <p class="rc-stats-note">
+    Select any year or ligand category to cross-filter records. Each row in the
+    <a href="{{ '/riboswitches/' | relative_url }}">riboswitch catalogue</a> counts as one entry; shared detail pages and Rfam accessions are counted once per selection.
+  </p>
+</section>
+<script defer src="{{ '/js/family-statistics.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

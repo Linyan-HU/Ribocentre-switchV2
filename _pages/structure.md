@@ -161,11 +161,11 @@ This section displays all the PDB entries for the collected riboswitches. Additi
   </style>
 </head>
 
-<body onload="showSheet('sheet1')">
+<body>
     
 <div class="form-container">
   <!-- 搜索框 -->
-  <input type="text" id="searchBox" placeholder="Search by keyword..." onfocus="showAllSheets()" oninput="searchTables()"><br><br>
+  <input type="text" id="searchBox" placeholder="Search by keyword..."><br><br>
   <select id="downloadOptions">
     <option value="" disabled selected>Select an option</option>
     <option value="/downloads/structures_page/Cofactors.xlsx">Cofactors</option>
@@ -180,20 +180,20 @@ This section displays all the PDB entries for the collected riboswitches. Additi
     <option value="/downloads/structures_page/All_tables.xlsx">All tables in this page</option>
   </select>
   <!-- Download button -->
-  <button class="button" onclick="downloadExcel()">Download</button>
+  <button class="button" id="download-table">Download</button>
 </div>
 <br>
   <!-- 按钮 -->
   <div class="button-container">
-      <button class="button" onclick="showSheet('sheet1')">Cofactors</button>
-      <button class="button" onclick="showSheet('sheet2')">RNA derivatives</button>
-      <button class="button" onclick="showSheet('sheet3')">RNA precursors</button>
-      <button class="button" onclick="showSheet('sheet4')">Signaling molecules</button>
-      <button class="button" onclick="showSheet('sheet5')">Elemental ions</button>
-      <button class="button" onclick="showSheet('sheet6')">Amino acids</button>
-      <button class="button" onclick="showSheet('sheet7')">Sugars</button>
-      <button class="button" onclick="showSheet('sheet8')">Others</button>
-      <button class="button" onclick="showSheet('sheet9')">T-box</button>
+      <button class="button" data-sheet="sheet1">Cofactors</button>
+      <button class="button" data-sheet="sheet2">RNA derivatives</button>
+      <button class="button" data-sheet="sheet3">RNA precursors</button>
+      <button class="button" data-sheet="sheet4">Signaling molecules</button>
+      <button class="button" data-sheet="sheet5">Elemental ions</button>
+      <button class="button" data-sheet="sheet6">Amino acids</button>
+      <button class="button" data-sheet="sheet7">Sugars</button>
+      <button class="button" data-sheet="sheet8">Others</button>
+      <button class="button" data-sheet="sheet9">T-box</button>
   </div>
         
 <div id="sheet1" class="sheet">
@@ -201,16 +201,16 @@ This section displays all the PDB entries for the collected riboswitches. Additi
     <table id="cfttable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -2036,16 +2036,16 @@ MIR-Co, Ir, Ba</td>
     <table id="rnadetable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -2549,16 +2549,16 @@ MIR-Co, Ir, Ba</td>
     <table id="rnapretable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -3328,16 +3328,16 @@ MIR-Co, Ir, Ba</td>
     <table id="smtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -3925,16 +3925,16 @@ MIR-Co, Ir, Ba</td>
     <table id="eletable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -4186,16 +4186,16 @@ MIR-Co, Ir, Ba</td>
     <table id="amintable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -4612,16 +4612,16 @@ MIR-Co, Ir, Ba</td>
     <table id="sugtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -4929,16 +4929,16 @@ MIR-Co, Ir, Ba</td>
     <table id="tboxtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -5135,16 +5135,16 @@ MR (Fragments)</td>
     <table id="othtable" class="table-style1">
       <thead>
       <tr>
-        <th onclick="sortTable(0)">Name</th>
-        <th onclick="sortTable(1)">PDB</th>
-        <th onclick="sortTable(2)">Length</th>
-        <th onclick="sortTable(3)">Description(PDB)</th>
-        <th onclick="sortTable(4)">Species</th>
-        <th onclick="sortTable(5)">Phase Determination</th>
-        <th onclick="sortTable(6)">Structure Determination</th>
-        <th onclick="sortTable(7)">Res(Å)</th>
-        <th onclick="sortTable(8)">Year</th>
-        <th onclick="sortTable(9)">Journal</th>
+        <th>Name</th>
+        <th>PDB</th>
+        <th>Length</th>
+        <th>Description(PDB)</th>
+        <th>Species</th>
+        <th>Phase Determination</th>
+        <th>Structure Determination</th>
+        <th>Res(Å)</th>
+        <th>Year</th>
+        <th>Journal</th>
       </tr>
       </thead>
       <tbody>
@@ -5465,204 +5465,7 @@ P2-7bp</b></a></td>
     </table>
 </div>        
                 
-<script>
-    var tables = [];
-    var currentSheet = 'sheet1';
-     $(document).ready(function() {
-    $.noConflict();
-    tables.push($('#cfttable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-    tables.push($('#rnadetable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-    tables.push($('#rnapretable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#smtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#eletable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-
-
-    
-    tables.push($('#amintable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#sugtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#tboxtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    tables.push($('#othtable').DataTable({
-      dom: 'Bfrtip',
-      buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-      ]
-    }));
-    
-    
-    // Hide the search box for DataTables
-      $('#cfttable_filter').css('display', 'none');
-      $('#rnadetable_filter').css('display', 'none');
-      $('#rnapretable_filter').css('display', 'none');
-       $('#smtable_filter').css('display', 'none');
-      $('#eletable_filter').css('display', 'none');
-      $('#amintable_filter').css('display', 'none');
-      $('#sugtable_filter').css('display', 'none');
-      $('#tboxtable_filter').css('display', 'none');
-      $('#othtable_filter').css('display', 'none');
-      
-      // Show the initial sheet (sheet1) and hide others
-    showSheet('sheet1');
-    hideAllSheetsExcept('sheet1');
-  });
-
-  function sortTable(columnIndex) {
-    // TODO: Add sorting logic based on the columnIndex
-  }
-
-  
-
-function downloadExcel() {
-  var selectElement = document.getElementById('downloadOptions');
-  var selectedValue = selectElement.value;
-
-  // Check if a valid option was selected
-  if (selectedValue !== '') {
-    // Create a temporary link element with the download URL
-    var link = document.createElement('a');
-    link.href = selectedValue;
-    link.download = selectedValue.split('/').pop(); // Set the filename to the last part of the URL
-    document.body.appendChild(link);
-
-    // Trigger a click event on the link to start the download
-    link.click();
-
-    // Remove the link from the DOM
-    document.body.removeChild(link);
-  }
-}
-	
-	
-	function showSheet(sheetId) {
-      // Hide the current sheet
-      var currentSheetElement = document.getElementById(currentSheet);
-      currentSheetElement.style.display = 'none';
-
-      // Show the selected sheet
-      var sheet = document.getElementById(sheetId);
-      sheet.style.display = 'block';
-
-      // Update the current sheet
-      currentSheet = sheetId;
-  }
-
-
-
-function showSheet(sheetId) {
-// add .button.clicked  style in the begining style
-    // Hide the current sheet
-    if (currentSheet) {
-        var currentSheetElement = document.getElementById(currentSheet);
-        currentSheetElement.style.display = 'none';
-    }
-
-    // Show the selected sheet
-    var sheet = document.getElementById(sheetId);
-    sheet.style.display = 'block';
-
-    // Update the current sheet
-    currentSheet = sheetId;
-
-    // Get all buttons
-    var buttons = document.querySelectorAll('.button');
-
-    // Remove clicked class from all buttons
-    buttons.forEach(function(btn) {
-        btn.classList.remove('clicked');
-    });
-
-    // Add clicked class to the clicked button using event.target
-    event.target.classList.add('clicked');
-}
-
-
-    function showAllSheets() {
-      var sheets = document.getElementsByClassName('sheet');
-      for (var i = 0; i < sheets.length; i++) {
-        sheets[i].style.display = 'block';
-      }
-    }
-
-    function searchTables() {
-      var keyword = $('#searchBox').val().toLowerCase();
-
-      tables.forEach(function(table) {
-        table.search(keyword).draw();
-      });
-      // Filter the sheets based on search results
-    filterSheets();
-  }
-
-  function filterSheets() {
-    var keyword = $('#searchBox').val().toLowerCase();
-    var sheets = document.getElementsByClassName('sheet');
-
-    for (var i = 0; i < sheets.length; i++) {
-      var sheet = sheets[i];
-      var table = tables[i];
-
-      var displaySheet = false;
-
-      table.rows().eq(0).each(function(index) {
-        var row = table.row(index);
-        var rowData = row.data().join(' ').toLowerCase();
-        var display = rowData.includes(keyword) ? '' : 'none';
-        row.nodes().to$().css('display', display);
-
-        if (display !== 'none') {
-          displaySheet = true;
-        }
-      });
-
-      if (displaySheet) {
-        $('#' + sheet.id).show();
-      } else {
-        $('#' + sheet.id).hide();
-      }
-    }
-  } 
-  </script>
+<script defer src="{{ '/js/switch-index.js' | relative_url }}"></script>
         
     </body>
 </html><br><br>

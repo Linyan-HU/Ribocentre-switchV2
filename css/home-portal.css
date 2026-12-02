@@ -53,35 +53,21 @@ body.rc-foldbridge.rc-home {
   border-bottom: 0;
 }
 
-/* Band 1: Deep Emerald Search & Discovery Hero */
+/* Band 1: Deep Emerald Centered Search & Discovery Hero */
 .rc-band-hero {
-  padding: 44px 0 48px;
+  padding: 38px 0 42px;
   color: #ffffff;
   background:
     radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    radial-gradient(720px 360px at 88% 12%, rgba(92, 196, 134, 0.22), transparent 65%),
-    linear-gradient(128deg, #033319 0%, #074e28 54%, #0c6234 100%);
+    radial-gradient(720px 360px at 88% 12%, rgba(92, 220, 142, 0.26), transparent 65%),
+    linear-gradient(128deg, #022a14 0%, #07572a 54%, #0f7e41 100%);
   background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
-.rc-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(440px, 1.12fr);
-  gap: 36px;
-  align-items: center;
-}
-
 .rc-hero-copy {
-  min-width: 0;
-}
-
-.rc-hero-eyebrow {
-  margin: 0 0 12px;
-  font-size: var(--type-footnote-size);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #a9e2be;
+  max-width: 740px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .rc-band-hero h2 {
@@ -93,8 +79,8 @@ body.rc-foldbridge.rc-home {
 }
 
 .rc-band-hero .rc-hero-lead {
-  margin: 0 0 24px;
-  max-width: 590px;
+  margin: 0 auto 22px;
+  max-width: 620px;
   font-size: var(--type-body-size);
   line-height: 1.6;
   color: #ffffff;
@@ -106,7 +92,9 @@ body.rc-foldbridge.rc-home {
   position: relative;
   display: flex;
   align-items: center;
-  max-width: 640px;
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: left;
   background: #ffffff;
   border-radius: 10px;
   padding: 5px 5px 5px 14px;
@@ -236,6 +224,7 @@ body.rc-foldbridge.rc-home {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   margin-top: 16px;
   font-size: var(--type-footnote-size);
@@ -265,8 +254,9 @@ body.rc-foldbridge.rc-home {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px 14px;
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   font-size: var(--type-footnote-size);
   color: #ffffff;
   font-variant-numeric: tabular-nums;
@@ -275,67 +265,6 @@ body.rc-foldbridge.rc-home {
 .rc-hero-metrics strong {
   color: #ffffff;
   font-weight: 700;
-}
-
-/* Elevated White Specimen Stage inside Dark Hero */
-.rc-band-hero .rc-hero-stage {
-  border: 0;
-  border-radius: 14px;
-  background: #ffffff;
-  color: #1a1a1a;
-  padding: 14px 18px 16px;
-  box-shadow: 0 18px 44px rgba(0, 20, 10, 0.26);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.rc-stage-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.rc-band-hero .rc-hero-stage h3 {
-  margin: 0;
-  color: #5b6b61;
-  font-size: var(--type-footnote-size);
-  letter-spacing: 0.1em;
-}
-
-.rc-band-hero .rc-hero-stage .rc-plate {
-  display: block;
-}
-
-.rc-band-hero .rc-hero-stage .rc-plate a {
-  display: block;
-}
-
-.rc-band-hero .rc-hero-stage .rc-plate img {
-  height: 295px;
-  width: 100%;
-  object-fit: contain;
-  margin: 0;
-}
-
-.rc-band-hero .rc-hero-stage .rc-plate-controls {
-  position: static;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.rc-main .rc-hero-stage .rc-plate-controls button[data-step] {
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(0, 88, 38, 0.22);
-  background: #f6faf7;
-  color: #005826;
-}
-
-.rc-main .rc-hero-stage .rc-plate-controls button[data-step]:hover {
-  background: #e4f2e8;
 }
 
 /* Shared Section Headers */
@@ -367,91 +296,142 @@ body.rc-foldbridge.rc-home {
   white-space: nowrap;
 }
 
-/* Band 2: Featured 3D Structures Gallery */
-.rc-featured-grid {
+/* Band 2: Interactive Riboswitch Overview Atlas (Wide 2:1 SVG Stage + 6-Item Directory) */
+.rc-atlas-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 840px) minmax(340px, 1fr);
+  gap: 24px;
+  align-items: stretch;
 }
 
-.rc-featured-card {
+.rc-atlas-stage {
+  border: 1px solid rgba(0, 88, 38, 0.14);
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 0 8px 26px rgba(0, 56, 24, 0.06);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rc-atlas-plate {
+  margin: 0;
+  width: 100%;
+}
+
+.rc-atlas-plate a {
+  display: block;
+}
+
+.rc-atlas-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 410px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.rc-atlas-list {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.rc-atlas-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   border: 1px solid rgba(0, 88, 38, 0.12);
   border-radius: 12px;
   background: #ffffff;
-  overflow: hidden;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  padding: 0 12px 0 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.rc-featured-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 88, 38, 0.3);
-  box-shadow: 0 10px 26px rgba(0, 56, 24, 0.08);
-  text-decoration: none;
+.rc-atlas-item:hover {
+  border-color: rgba(0, 88, 38, 0.34);
+  background: #f6faf7;
 }
 
-.rc-featured-thumb {
-  height: 172px;
-  padding: 14px;
-  background: #fbfdfb;
-  border-bottom: 1px solid rgba(0, 88, 38, 0.08);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+.rc-atlas-item.is-active {
+  border-color: var(--primary);
+  background: #eaf5ee;
+  box-shadow: inset 4px 0 0 var(--primary);
 }
 
-.rc-featured-thumb img {
-  width: 100%;
+.rc-main .rc-atlas-item button.rc-atlas-select {
+  flex: 1 1 auto;
+  min-width: 0;
   height: 100%;
-  object-fit: contain;
-  transition: transform 0.2s ease;
-}
-
-.rc-featured-card:hover .rc-featured-thumb img {
-  transform: scale(1.04);
-}
-
-.rc-featured-body {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 14px 16px 16px;
-  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 16px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: transparent;
+  color: var(--textPrimary);
+  text-align: left;
+  cursor: pointer;
 }
 
-.rc-featured-tag {
+.rc-main .rc-atlas-item button.rc-atlas-select:hover,
+.rc-main .rc-atlas-item button.rc-atlas-select:focus-visible {
+  background: transparent;
+}
+
+.rc-atlas-num {
+  flex-shrink: 0;
   font-size: var(--type-footnote-size);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
-}
-
-.rc-featured-body strong {
-  font-size: var(--type-body-size);
-  line-height: 1.3;
-  color: var(--textPrimary);
-  margin-top: 2px;
-}
-
-.rc-featured-card:hover .rc-featured-body strong {
-  color: var(--primary);
-}
-
-.rc-featured-body p {
-  margin: 0;
-  font-size: var(--type-footnote-size);
-  line-height: 1.4;
-  color: var(--textSecondary);
-}
-
-.rc-featured-meta {
-  margin-top: auto;
-  padding-top: 10px;
-  font-size: var(--type-footnote-size);
-  color: var(--textSecondary);
   font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  background: #eaf5ee;
+  border-radius: 8px;
+  padding: 4px 8px;
+  line-height: 1.25;
+}
+
+.rc-atlas-item.is-active .rc-atlas-num {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.rc-atlas-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rc-atlas-text strong {
+  font-size: var(--type-body-size);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--textPrimary);
+}
+
+.rc-atlas-item.is-active .rc-atlas-text strong,
+.rc-atlas-item:hover .rc-atlas-text strong {
+  color: var(--primary);
+}
+
+.rc-atlas-link {
+  flex-shrink: 0;
+  font-size: var(--type-footnote-size);
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.rc-atlas-link:hover {
+  background: rgba(0, 88, 38, 0.1);
+  text-decoration: none;
 }
 
 /* Band 3: 6-Module Database Resources Grid */
@@ -480,10 +460,10 @@ body.rc-foldbridge.rc-home {
 }
 
 .rc-res-icon {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   background: #ebf5ee;
   color: #005826;
   display: grid;
@@ -643,15 +623,43 @@ html[data-theme="dark"] .rc-band-white {
   background: #101b14;
 }
 
-html[data-theme="dark"] .rc-featured-card,
+html[data-theme="dark"] .rc-atlas-item,
 html[data-theme="dark"] .rc-resource-item,
 html[data-theme="dark"] .rc-cite-box {
   background: #16261d;
   border-color: rgba(141, 215, 165, 0.18);
 }
 
-html[data-theme="dark"] .rc-featured-thumb {
+html[data-theme="dark"] .rc-atlas-stage {
   background: #ffffff;
+  border-color: rgba(141, 215, 165, 0.24);
+}
+
+html[data-theme="dark"] .rc-atlas-item:hover {
+  background: #1c3125;
+  border-color: rgba(141, 215, 165, 0.38);
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active {
+  background: #20392a;
+  border-color: #8dd7a5;
+  box-shadow: inset 4px 0 0 #8dd7a5;
+}
+
+html[data-theme="dark"] .rc-atlas-num {
+  background: #20392a;
+  color: #8dd7a5;
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active .rc-atlas-num {
+  background: #8dd7a5;
+  color: #101b14;
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active .rc-atlas-text strong,
+html[data-theme="dark"] .rc-atlas-item:hover .rc-atlas-text strong,
+html[data-theme="dark"] .rc-atlas-link {
+  color: #8dd7a5;
 }
 
 html[data-theme="dark"] .rc-res-icon {
@@ -667,12 +675,13 @@ html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite {
 
 /* Responsive */
 @media (max-width: 1080px) {
-  .rc-hero-grid {
+  .rc-atlas-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 
-  .rc-featured-grid {
+  .rc-atlas-list {
+    grid-template-rows: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -697,7 +706,7 @@ html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite {
     padding: 28px 0 34px;
   }
 
-  .rc-featured-grid,
+  .rc-atlas-list,
   .rc-resource-grid {
     grid-template-columns: 1fr;
   }

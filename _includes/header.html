@@ -8,8 +8,8 @@
 <header class="rc-header">
   <div class="rc-header-inner">
     <a class="rc-brand" href="{{ '/' | relative_url }}">
-      <span class="rc-brand-mark"><img src="{{ '/images/riboswitch.svg' | relative_url }}" alt=""></span>
-      <div class="rc-brand-copy"><h1>Ribocentre-switch</h1><span>A database of riboswitches</span></div>
+      <span class="rc-brand-mark"><img src="{{ '/images/riboswitch.svg' | relative_url }}?v={{ site.time | date: '%s' }}" alt=""></span>
+      <div class="rc-brand-copy sr-only"><h1>Ribocentre-switch</h1></div>
     </a>
     <button class="rc-menu-trigger" type="button" hidden aria-controls="rc-site-links" aria-expanded="false">Menu</button>
     <div class="rc-nav-column" id="rc-site-links">

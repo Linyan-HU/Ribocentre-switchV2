@@ -124,7 +124,8 @@
     return anchors.length >= 2 && !box.querySelector('button');
   });
 
-  if (contentRow && buttonContainer) {
+  if (contentRow && contentRow.dataset.tocMounted !== 'true' && buttonContainer) {
+    contentRow.dataset.tocMounted = 'true';
     const anchors = [...buttonContainer.querySelectorAll('a[href^="#"]')];
     const toc = document.createElement('aside');
     toc.className = 'rc-doc-toc';

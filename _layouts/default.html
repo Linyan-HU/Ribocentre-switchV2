@@ -4,6 +4,7 @@
   <body class="rc-foldbridge{% if page.url == '/' %} rc-home{% endif %}">
     <a class="rc-skip" href="#main-content">Skip to content</a>
     {% include header.html %}
+    <script src="{{ '/js/rc-toc-early.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <main id="main-content" class="rc-main">
       <div class="rc-content-row">{{ content }}</div>
     </main>

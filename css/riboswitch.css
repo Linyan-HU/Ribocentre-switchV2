@@ -1,7 +1,5 @@
 .rc-foldbridge [hidden] { display: none !important; }
 .rc-header .rc-brand-copy h1 { font-size: var(--type-title-size); }
-.rc-header .rc-brand-mark { flex-basis: 62px; width: 62px; }
-.rc-header .rc-brand-mark img { width: 100%; }
 .rc-main .rc-plate img { height: clamp(160px, 17vw, 240px); }
 .rc-main :is(.rs-index,.post-content,.sheet) { min-width: 0; }
 .rc-main .rs-index img { max-width: 100%; }

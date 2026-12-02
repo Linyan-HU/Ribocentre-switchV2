@@ -2,11 +2,11 @@
 layout: default
 ---
 <div class="rc-portal">
-  <!-- Band 1: Deep Emerald Search & Discovery Hero -->
+  <!-- Band 1: Deep Emerald Centered Search & Discovery Hero -->
   <section class="rc-band rc-band-hero" aria-labelledby="hero-title">
-    <div class="rc-band-inner rc-hero-grid">
+    <div class="rc-band-inner">
       <div class="rc-hero-copy">
-        <h2 id="hero-title">Curated atlas of natural riboswitches</h2>
+        <h2 id="hero-title">A comprehensive database of natural riboswitches</h2>
         <p class="rc-hero-lead">Explore experimentally validated riboswitch classes from sequence and Rfam family to 3D crystal structure and atomic ligand-binding pocket.</p>
 
         <form class="rc-hero-search" action="{{ '/search.html' | relative_url }}" method="get" role="search" autocomplete="off">
@@ -38,74 +38,40 @@ layout: default
           <span><strong>430+</strong> publications</span>
         </p>
       </div>
-
-      <section class="rc-specimens rc-hero-stage" aria-labelledby="figures-title">
-        <div class="rc-stage-head">
-          <h3 id="figures-title">Riboswitch overview figures</h3>
-          <div class="rc-plate-controls" hidden>
-            <button type="button" data-step="-1" aria-label="Previous figure"><span class="rc-icon rc-i-arrow-left" aria-hidden="true"></span></button>
-            <span class="rc-plate-counter" aria-live="polite"></span>
-            <button type="button" data-step="1" aria-label="Next figure"><span class="rc-icon rc-i-arrow-right" aria-hidden="true"></span></button>
-          </div>
-        </div>
-        <div class="rc-plates">{% for figure in site.data.switch_figures %}
-          <figure class="rc-plate"><a href="{{ figure.path | relative_url }}"><img src="{{ '/images/home_page/' | append: figure.image | relative_url }}" alt="{{ figure.title }}" {% unless forloop.first %}loading="lazy"{% endunless %}></a></figure>{% endfor %}
-        </div>
-      </section>
     </div>
   </section>
 
-  <!-- Band 2: Featured 3D Riboswitch Structures (RCSB PDB style) -->
-  <section class="rc-band rc-band-white" aria-labelledby="featured-title">
+  <!-- Band 2: Interactive Riboswitch Overview Atlas -->
+  <section class="rc-band rc-band-white" aria-labelledby="atlas-title">
     <div class="rc-band-inner">
       <div class="rc-section-head">
         <div>
-          <h2 id="featured-title">Featured riboswitches</h2>
-          <p class="rc-section-sub">Representative 3D crystal structures across major ligand classes</p>
+          <h2 id="atlas-title">Riboswitch overview</h2>
+          <p class="rc-section-sub">Curation workflow, validated classes, structure determination, and ligand recognition</p>
         </div>
         <a class="rc-section-more" href="{{ '/riboswitches/' | relative_url }}">Browse all 60 classes →</a>
       </div>
 
-      <div class="rc-featured-grid">
-        <a class="rc-featured-card" href="{{ '/docs/TPP/' | relative_url }}">
-          <div class="rc-featured-thumb"><img src="{{ '/images/3D/TPP_riboswitch_3D.svg' | relative_url }}" alt="TPP riboswitch 3D structure" loading="lazy"></div>
-          <div class="rc-featured-body">
-            <span class="rc-featured-tag">Cofactors</span>
-            <strong>TPP riboswitch</strong>
-            <p>Thiamin pyrophosphate</p>
-            <span class="rc-featured-meta">RF00059 · 2001</span>
-          </div>
-        </a>
+      <div class="rc-atlas-grid" data-rc-atlas>
+        <div class="rc-atlas-stage">{% for figure in site.data.switch_figures %}
+          <figure class="rc-atlas-plate" data-atlas-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+            <a href="{{ figure.path | relative_url }}" title="Open {{ figure.title }}">
+              <img src="{{ '/images/home_page/' | append: figure.image | relative_url }}" alt="{{ figure.title }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+            </a>
+          </figure>{% endfor %}
+        </div>
 
-        <a class="rc-featured-card" href="{{ '/docs/c-di-GMP/' | relative_url }}">
-          <div class="rc-featured-thumb"><img src="{{ '/images/3D/c-di-GMP-I_3D.svg' | relative_url }}" alt="c-di-GMP-I riboswitch 3D structure" loading="lazy"></div>
-          <div class="rc-featured-body">
-            <span class="rc-featured-tag">Signaling molecules</span>
-            <strong>c-di-GMP-I riboswitch</strong>
-            <p>Cyclic di-GMP second messenger</p>
-            <span class="rc-featured-meta">RF01051 · 2008</span>
-          </div>
-        </a>
-
-        <a class="rc-featured-card" href="{{ '/docs/Fluoride/' | relative_url }}">
-          <div class="rc-featured-thumb"><img src="{{ '/images/3D/Fluoride_riboswitch_3D.svg' | relative_url }}" alt="Fluoride riboswitch 3D structure" loading="lazy"></div>
-          <div class="rc-featured-body">
-            <span class="rc-featured-tag">Elemental ions</span>
-            <strong>Fluoride riboswitch</strong>
-            <p>Fluoride anion (F⁻)</p>
-            <span class="rc-featured-meta">RF01734 · 2010</span>
-          </div>
-        </a>
-
-        <a class="rc-featured-card" href="{{ '/docs/Glycine/' | relative_url }}">
-          <div class="rc-featured-thumb"><img src="{{ '/images/3D/Glycine_riboswitch_3D.svg' | relative_url }}" alt="Glycine riboswitch 3D structure" loading="lazy"></div>
-          <div class="rc-featured-body">
-            <span class="rc-featured-tag">Amino acids</span>
-            <strong>Glycine riboswitch</strong>
-            <p>Glycine cooperative aptamer</p>
-            <span class="rc-featured-meta">RF00504 · 2004</span>
-          </div>
-        </a>
+        <div class="rc-atlas-list" role="tablist" aria-label="Riboswitch overview figures">{% for figure in site.data.switch_figures %}
+          <div class="rc-atlas-item{% if forloop.first %} is-active{% endif %}" data-atlas-item="{{ forloop.index0 }}">
+            <button type="button" class="rc-atlas-select" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-atlas-trigger="{{ forloop.index0 }}">
+              <span class="rc-atlas-num">0{{ forloop.index }}</span>
+              <span class="rc-atlas-text">
+                <strong>{{ figure.title }}</strong>
+              </span>
+            </button>
+            <a class="rc-atlas-link" href="{{ figure.path | relative_url }}">View →</a>
+          </div>{% endfor %}
+        </div>
       </div>
     </div>
   </section>
@@ -124,7 +90,13 @@ layout: default
       <div class="rc-resource-grid">
         <a class="rc-resource-item" href="{{ '/riboswitches/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 23.5V16.8C4 15 4 9.5 9.2 7.8C13.6 6.4 16.2 10.6 14.5 14.5C13.9 15.7 13 16.3 12 16.8V23.5"/>
+              <path d="M6.5 21.2H12M6.5 18.6H12"/>
+              <circle cx="9.6" cy="12" r="2.2" fill="currentColor" fill-opacity="0.26"/>
+              <path d="M17.5 11.2H23.5M21.4 9.1L23.5 11.2L21.4 13.3"/>
+              <path d="M23.5 17.2H17.5M19.6 15.1L17.5 17.2L19.6 19.3"/>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>Riboswitch Catalogue</strong><span>60 classes</span></div>
@@ -134,7 +106,15 @@ layout: default
 
         <a class="rc-resource-item" href="{{ '/structures/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(38 14 14)">
+                <path d="M9.8 3.5C9.8 8.2 18.2 9.3 18.2 14C18.2 18.7 9.8 19.8 9.8 24.5"/>
+                <path d="M18.2 3.5C18.2 8.2 9.8 9.3 9.8 14C9.8 18.7 18.2 19.8 18.2 24.5"/>
+                <path d="M10.5 5.8H17.5M11.8 8.4H16.2M11.8 19.6H16.2M10.5 22.2H17.5"/>
+                <circle cx="9.8" cy="14" r="1.7" fill="currentColor" fill-opacity="0.28"/>
+                <circle cx="18.2" cy="14" r="1.7" fill="currentColor" fill-opacity="0.28"/>
+              </g>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>3D Structures</strong><span>370+ PDBs</span></div>
@@ -144,7 +124,13 @@ layout: default
 
         <a class="rc-resource-item" href="{{ '/binding_pockets/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.4 8.8A9.2 9.2 0 1 0 21.6 8.8"/>
+              <circle cx="6.4" cy="8.8" r="1.25" fill="currentColor" stroke="none"/>
+              <circle cx="21.6" cy="8.8" r="1.25" fill="currentColor" stroke="none"/>
+              <path d="M14 8.6L17.6 10.7V14.9L14 17L10.4 14.9V10.7Z" fill="currentColor" fill-opacity="0.22"/>
+              <path d="M14 18.3V21.5M9.5 15.8L7.2 17.4M18.5 15.8L20.8 17.4" stroke-dasharray="1.4 1.6"/>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>Binding Pockets</strong><span>Ligand contacts</span></div>
@@ -154,7 +140,14 @@ layout: default
 
         <a class="rc-resource-item" href="{{ '/sequences/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c4 0 4 10 8 10s4-10 8-10"/><path d="M4 17c4 0 4-10 8-10s4 10 8 10"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 15.2A9 9 0 0 1 23 15.2"/>
+              <path d="M8.2 15.2A5.8 5.8 0 0 1 19.8 15.2"/>
+              <path d="M11.4 15.2A2.6 2.6 0 0 1 16.6 15.2"/>
+              <path d="M4.5 18.6H9.8M12 18.6H17.5M19.8 18.6H23.5"/>
+              <path d="M4.5 21.4H8.2M10.4 21.4H18.8M21 21.4H23.5"/>
+              <path d="M4.5 24.2H11.5M13.8 24.2H16.8M19 24.2H23.5"/>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>Sequences &amp; Rfam</strong><span>51 families</span></div>
@@ -164,7 +157,12 @@ layout: default
 
         <a class="rc-resource-item" href="{{ '/tandom_riboswitches/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21.8H6.8V15C4.8 13.4 4.8 8.6 9.2 8.6C13.6 8.6 13.6 13.4 11.6 15V21.8H16.4V15C14.4 13.4 14.4 8.6 18.8 8.6C23.2 8.6 23.2 13.4 21.2 15V21.8H25"/>
+              <path d="M6.8 18.8H11.6M16.4 18.8H21.2"/>
+              <circle cx="9.2" cy="11.9" r="1.8" fill="currentColor" stroke="none"/>
+              <circle cx="18.8" cy="11.9" r="2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-dasharray="1.6 1.5"/>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>Tandem &amp; Orphan</strong><span>Composite classes</span></div>
@@ -174,7 +172,13 @@ layout: default
 
         <a class="rc-resource-item" href="{{ '/applications/' | relative_url }}">
           <span class="rc-res-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 5.8C5.5 5 6.2 4.3 7 4.3H16L20.5 8.8V13.8"/>
+              <path d="M5.5 5.8V21.5C5.5 22.3 6.2 23 7 23H13.5"/>
+              <path d="M16 4.3V8.8H20.5"/>
+              <path d="M8.8 11.4H15.8M8.8 14.8H14M8.8 18.2H12.5"/>
+              <path d="M20.2 14.8L21.1 17.8L24.1 18.7L21.1 19.6L20.2 22.6L19.3 19.6L16.3 18.7L19.3 17.8Z" fill="currentColor" fill-opacity="0.24"/>
+            </svg>
           </span>
           <div class="rc-res-copy">
             <div class="rc-res-top"><strong>Applications &amp; Papers</strong><span>430+ papers</span></div>

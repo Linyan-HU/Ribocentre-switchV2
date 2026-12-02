@@ -6,15 +6,15 @@
   --rc-bar-track: rgba(0, 88, 38, 0.06);
   --rc-bar-ghost: rgba(0, 88, 38, 0.17);
   --rc-plot-h: 188px;
-  /* Muted scientific palette anchored on brand green, with neutral gray for Others */
-  --pie-0: #005826;
-  --pie-1: #2a7b88;
-  --pie-2: #4e9a5b;
-  --pie-3: #c48b28;
-  --pie-4: #5a6fa8;
-  --pie-5: #b85d43;
-  --pie-6: #8c6d9e;
-  --pie-7: #9bb85c;
+  /* Distinct non-green scientific palette so pie slices never collide with green year bars */
+  --pie-0: #3b6ea5;
+  --pie-1: #d18a28;
+  --pie-2: #b85a47;
+  --pie-3: #7c63a8;
+  --pie-4: #2e8b99;
+  --pie-5: #c96b8e;
+  --pie-6: #9a6d48;
+  --pie-7: #687894;
   --pie-8: #9aa5a0;
 }
 
@@ -24,15 +24,15 @@ html[data-theme="dark"] .rc-stats {
   --rc-stats-grid: rgba(141, 215, 165, 0.12);
   --rc-bar-track: rgba(141, 215, 165, 0.08);
   --rc-bar-ghost: rgba(141, 215, 165, 0.22);
-  --pie-0: #55b878;
-  --pie-1: #54a8b5;
-  --pie-2: #82c48c;
-  --pie-3: #d9a74e;
-  --pie-4: #8196cf;
-  --pie-5: #d47c63;
-  --pie-6: #b092c2;
-  --pie-7: #b4cf78;
-  --pie-8: #8b9992;
+  --pie-0: #679fd6;
+  --pie-1: #e5a94e;
+  --pie-2: #d97c68;
+  --pie-3: #a58cd1;
+  --pie-4: #58b6c4;
+  --pie-5: #e08dab;
+  --pie-6: #bd916c;
+  --pie-7: #8d9eba;
+  --pie-8: #8e9a95;
 }
 
 /* Header & editorial summary */

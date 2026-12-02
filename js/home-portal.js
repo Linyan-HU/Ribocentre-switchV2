@@ -97,7 +97,44 @@
     });
   }
 
-  // 2. One-click copy citation button
+  // 2. Interactive Riboswitch Overview Atlas switcher
+  const atlas = document.querySelector('[data-rc-atlas]');
+  if (atlas) {
+    const panels = Array.from(atlas.querySelectorAll('[data-atlas-panel]'));
+    const items = Array.from(atlas.querySelectorAll('[data-atlas-item]'));
+    const triggers = Array.from(atlas.querySelectorAll('[data-atlas-trigger]'));
+
+    const activate = idx => {
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== idx;
+      });
+      items.forEach((item, i) => {
+        item.classList.toggle('is-active', i === idx);
+      });
+      triggers.forEach((btn, i) => {
+        btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(idx));
+      btn.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          const next = (idx + 1) % triggers.length;
+          activate(next);
+          triggers[next].focus();
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const prev = (idx - 1 + triggers.length) % triggers.length;
+          activate(prev);
+          triggers[prev].focus();
+        }
+      });
+    });
+  }
+
+  // 3. One-click copy citation button
   const copyBtn = document.querySelector('[data-copy-citation]');
   if (copyBtn) {
     const citationText =

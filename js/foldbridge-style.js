@@ -68,8 +68,19 @@
     if (event.key === 'Escape') { clearCloseTimer(); closeNavGroups(null); }
   });
   const wrapTables = () => {
+    document.querySelectorAll('.rc-main .dataTables_wrapper table.dataTable').forEach(table => {
+      if (table.closest('.rc-dt-table-wrap, .msp-plugin, .gsc-control-cse')) return;
+      table.classList.add('rc-dt-wrapped');
+      const inner = document.createElement('div');
+      inner.className = 'rc-dt-table-wrap';
+      inner.tabIndex = 0;
+      inner.setAttribute('role', 'region');
+      inner.setAttribute('aria-label', 'Scrollable data table');
+      table.before(inner);
+      inner.append(table);
+    });
     document.querySelectorAll('.rc-main table.table-style1, .rc-main table.dataTable, .rc-main #ribozyme table, .rc-main .post-content > table, .rc-main .post-content > div > table').forEach(table => {
-      if (table.closest('.rc-table-scroll, .msp-plugin, .gsc-control-cse')) return;
+      if (table.closest('.rc-table-scroll, .rc-dt-table-wrap, .dataTables_wrapper, .msp-plugin, .gsc-control-cse')) return;
       const wrap = document.createElement('div');
       wrap.className = 'rc-table-scroll';
       wrap.tabIndex = 0;
@@ -81,6 +92,14 @@
   };
   wrapTables();
   if (window.jQuery) window.jQuery(document).on('init.dt', wrapTables);
+  const rcMain = document.querySelector('.rc-main');
+  if (rcMain && typeof MutationObserver === 'function') {
+    new MutationObserver(() => {
+      if (rcMain.querySelector('.dataTables_wrapper table.dataTable:not(.rc-dt-wrapped)')) {
+        wrapTables();
+      }
+    }).observe(rcMain, { childList: true, subtree: true });
+  }
 
   // Static figure tables can stack; interactive scientific viewers keep their
   // coordinate systems and the existing horizontal scrolling container.

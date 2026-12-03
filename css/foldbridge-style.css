@@ -170,10 +170,22 @@ body.rc-foldbridge {
 }
 .rc-main .viewerSection { display: flex; justify-content: center; }
 .rc-main #myViewer { float: none !important; border: 1px solid rgba(0, 88, 38, 0.18); border-radius: 10px; overflow: hidden; }
+.rc-table-scroll:has(> .dataTables_wrapper) { border: 0; border-radius: 0; overflow: visible; }
+.rc-dt-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); -webkit-overflow-scrolling: touch; }
 .rc-main .dataTables_wrapper { max-width: 100%; }
-.rc-main .dataTables_wrapper .dataTables_filter, .rc-main .dt-buttons { margin-bottom: 16px; }
-.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button { border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
-.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current { background: var(--rc-active-background); }
+.rc-main .dataTables_wrapper .dt-buttons { display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.rc-main .dataTables_wrapper .dt-buttons .dt-button { margin: 0 !important; padding: 6px 14px !important; border-radius: 8px !important; font-size: var(--type-footnote-size) !important; line-height: 1.4 !important; }
+.rc-main .dataTables_wrapper .dataTables_filter { margin: 0 0 14px; }
+.rc-main .dataTables_wrapper .dataTables_filter label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; margin: 0; }
+.rc-main .dataTables_wrapper .dataTables_filter input { margin: 0 !important; padding: 6px 12px !important; border-radius: 8px !important; height: auto !important; }
+.rc-main .dataTables_wrapper .dataTables_info { padding-top: 14px !important; font-size: var(--type-footnote-size); }
+.rc-main .dataTables_wrapper .dataTables_paginate { padding-top: 12px !important; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.rc-main .dataTables_wrapper .dataTables_paginate .uk-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button { margin: 0 !important; padding: 5px 11px !important; border-radius: 8px !important; border: 1px solid var(--border) !important; background: var(--surface) !important; font-size: var(--type-footnote-size) !important; line-height: 1.4 !important; }
+.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active { background: var(--rc-active-background) !important; border-color: var(--primary) !important; font-weight: 700; }
+.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-disabled { border-color: transparent !important; background: transparent !important; opacity: 0.6; cursor: default; }
 .rc-main .post-header { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 .rc-main .post-content > h2, .rc-main .post-content > h3 { margin-top: 32px; }
 .rc-main .post-content { overflow-wrap: anywhere; }

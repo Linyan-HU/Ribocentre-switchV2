@@ -1,7 +1,8 @@
 /* Visual contract from foldbridge-main返修版本: Arial, 28 / 16 / 12.8,
    1344px rails, with Ribocentre-switch’s original green palette. Scoped to the site shell
    so scientific SVGs and embedded molecular viewers keep their own styles. */
-html { font-size: 16px; }
+@view-transition { navigation: auto; }
+html { font-size: 16px; scrollbar-gutter: stable; }
 body.rc-foldbridge {
   --rc-accent: #005826;
   --rc-active-background: linear-gradient(135deg, rgba(183,220,194,.95) 0%, rgba(216,239,223,.96) 52%, rgba(244,250,244,.98) 100%);
@@ -23,27 +24,70 @@ body.rc-foldbridge {
 }
 .rc-foldbridge h1 > *, .rc-foldbridge h2 > *, .rc-foldbridge h3 > *, .rc-foldbridge h4 > *, .rc-foldbridge h5 > * { font-size: inherit !important; }
 .rc-foldbridge p { margin: 0 0 16px; font-size: var(--type-body-size); line-height: var(--type-body-line-height); }
+.rc-foldbridge:not(.rc-home) .rc-main :is(
+  #picid > p,
+  #gridid > p,
+  #textid > p,
+  #ribozyme > p,
+  #structure > p,
+  #publications > p,
+  .post-content > p,
+  .post-content > div:not(.timeline-panel):not(.rc-table-scroll) > p,
+  .rc-toc-content > p,
+  .rc-toc-content > div > p
+):not(.header_box):not(.post-meta):not(.rc-toc-title):not([align="center"]):not([style*="text-align"]) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.rc-foldbridge:not(.rc-home) .rc-main .sectiontitle {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.rc-foldbridge:not(.rc-home) .rc-main .sectiontitle :is(.header_box, blockquote, table, h1, h2, h3, h4) {
+  text-align: left;
+  hyphens: manual;
+}
+@media (max-width: 700px) {
+  .rc-foldbridge:not(.rc-home) .rc-main p,
+  .rc-foldbridge:not(.rc-home) .rc-main .sectiontitle,
+  .rc-about-copy p {
+    text-align: left !important;
+    hyphens: manual;
+  }
+}
 .rc-main font { font-family: inherit; font-size: inherit; }
 .rc-main font[size], .rc-main p[style*="font-size"], .rc-main a[style*="font-size"] { font-size: var(--type-body-size) !important; }
 .rc-main strong[style*="color:#005826"] { color: var(--primary) !important; }
 .rc-foldbridge small, .rc-foldbridge figcaption, .rc-foldbridge .post-meta { font-size: var(--type-footnote-size); line-height: var(--type-footnote-line-height); color: var(--textSecondary); }
 .rc-foldbridge .rc-kicker { font-size: var(--type-footnote-size); font-weight: 700; line-height: 1.35; color: var(--textPrimary); text-transform: uppercase; letter-spacing: .08em; margin: 0; }
-.rc-global-nav { position: sticky; top: 0; z-index: 50; min-height: 42px; display: flex; justify-content: flex-end; align-items: stretch; gap: 8px; padding: 0 24px; background: #000; }
+.rc-global-nav { position: sticky; top: 0; z-index: 50; view-transition-name: rc-global-nav; min-height: 42px; display: flex; justify-content: flex-end; align-items: stretch; gap: 8px; padding: 0 24px; background: #000; }
 .rc-global-nav a { display: inline-flex; align-items: center; gap: 6px; color: #fff; padding: 0 10px; min-height: 42px; white-space: nowrap; }
 .rc-global-nav a:hover { color: #111; background: #fff; text-decoration: none; }
 .rc-global-nav img { width: 16px; height: 16px; margin: 0; border-radius: 0; filter: brightness(0) invert(1); }
 .rc-global-nav a:last-child img { filter: none; }
 .rc-global-nav a:hover img { filter: brightness(0); }
-.rc-header { background: var(--surface); padding: 20px 0 16px; border-top: 1px solid rgba(0,88,38,.22); }
+.rc-header { position: relative; z-index: 40; view-transition-name: rc-header; background: var(--surface); padding: 20px 0 16px; border-top: 1px solid rgba(0,88,38,.22); border-bottom: 1px solid transparent; }
+::view-transition-group(rc-global-nav),
+::view-transition-group(rc-header) { animation-duration: 0s; }
+::view-transition-old(rc-global-nav),
+::view-transition-new(rc-global-nav) { animation: none; }
+::view-transition-old(rc-header) { animation: none; opacity: 0; }
+::view-transition-new(rc-header) { animation: none; opacity: 1; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 120ms; }
 .rc-header-inner { width: var(--feature-card-width); max-width: 100%; margin: 0 auto; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 24px; align-items: start; }
 .rc-brand { display: flex; align-items: center; align-self: center; color: var(--textPrimary) !important; }
 .rc-brand:hover { text-decoration: none !important; }
-.rc-brand-mark { flex: 0 0 auto; width: 176px; display: grid; place-items: center; }
-.rc-brand-mark img { display: block; margin: 0; width: 176px; height: auto; object-fit: contain; border-radius: 0; }
+.rc-brand-mark { flex: 0 0 auto; width: 176px; height: 87px; display: grid; place-items: center; }
+.rc-brand-mark img { display: block; margin: 0 !important; width: 176px; height: 87px; aspect-ratio: 704 / 348; object-fit: contain; border-radius: 0 !important; }
 .rc-brand-copy { display: grid; gap: 10px; min-width: 0; }
 .rc-brand-copy h1 { margin: 0; }
 .rc-nav-column { display: grid; gap: 14px; min-width: 0; }
-.rc-header-topline { display: grid; grid-template-columns: minmax(0,1fr) 170px; gap: 16px; align-items: end; }
+.rc-header-topline { display: grid; grid-template-columns: minmax(0,1fr) 204px; gap: 16px; align-items: end; }
 .rc-databases { display: grid; gap: 10px; min-width: 0; }
 .rc-switches { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.03fr) minmax(0,1.07fr) minmax(0,.85fr) minmax(0,1.12fr); gap: 8px; align-items: stretch; }
 .rc-switch { display: grid; align-content: center; gap: 5px; flex: 1; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 18px; color: var(--textPrimary) !important; background: var(--surface); transition: transform .16s ease, box-shadow .16s ease; }
@@ -57,10 +101,11 @@ body.rc-foldbridge {
   color-scheme: light; color: #000; background: #fff;
   font: 400 var(--type-footnote-size) var(--fontFamily);
 }
-.rc-search { display: flex; overflow: hidden; }
-.rc-search input { width: 100%; min-width: 0; border: 0; padding: 0 0 0 14px; font: inherit; color: inherit; background: transparent; }
+.rc-search { display: flex; align-items: center; overflow: hidden; }
+.rc-search input { flex: 1 1 auto; width: 100%; min-width: 0; height: 100%; margin: 0 !important; border: 0; padding: 0 4px 0 14px; font: inherit; color: inherit; background: transparent; outline: none; }
 .rc-search input::placeholder { color: inherit; opacity: 1; }
-.rc-search button { flex: 0 0 34px; background: none; border: 0; padding: 7px; color: inherit; }
+.rc-search button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px; height: 38px; margin: 0 !important; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.rc-search button svg { display: block; width: 16px; height: 16px; flex: none; pointer-events: none; }
 .rc-route-nav { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px; }
 .rc-route-nav > a,
 .rc-route-nav .rc-nav-trigger {
@@ -108,7 +153,7 @@ body.rc-foldbridge {
 .rc-content-row { min-width: 0; }
 .rc-content-row::after { content: ''; display: table; clear: both; }
 .rc-main .col-sm-12 { width: 100%; float: none; padding: 0; min-width: 0; }
-.rc-foldbridge:not(.rc-home) .rc-content-row { padding: 32px; background: var(--surface); border: var(--panel-card-border); border-radius: var(--panel-card-radius); box-shadow: var(--panel-card-shadow); }
+.rc-foldbridge:not(.rc-home) .rc-content-row { min-height: calc(100vh - 295px); padding: 32px; background: var(--surface); border: var(--panel-card-border); border-radius: var(--panel-card-radius); box-shadow: var(--panel-card-shadow); }
 .rc-home .rc-content-row { display: grid; grid-template-columns: minmax(0,1fr) 330px; align-items: start; gap: 24px; }
 .rc-main #homeid, .rc-main #newsid { width: 100%; float: none; min-width: 0; padding: 0; }
 .rc-main #homeid > br { display: none; }
@@ -395,7 +440,7 @@ html[data-theme="dark"] .rc-doc-toc { border-right-color: rgba(141, 215, 165, 0.
 .rc-skip:focus { top: 8px; }
 @media (max-width: 1400px) {
   .rc-header-inner { grid-template-columns: 1fr; }
-  .rc-header-topline { grid-template-columns: minmax(0,1fr) 170px; }
+  .rc-header-topline { grid-template-columns: minmax(0,1fr) 204px; }
 }
 @media (max-width: 900px) {
   .rc-home .rc-content-row { grid-template-columns: 1fr; }
@@ -424,7 +469,7 @@ html[data-theme="dark"] .rc-doc-toc { border-right-color: rgba(141, 215, 165, 0.
   .rc-main .rc-table-scroll table.table-style1, .rc-main #ribozyme .rc-table-scroll table { min-width: 720px; }
   .rc-main .dataTables_wrapper .dataTables_filter { float: none; text-align: left; }
 }
-@media (prefers-reduced-motion: reduce) { .rc-switch { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rc-switch { transition: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 
 /* Home uses the same full-width lead card and outer alignment as FoldBridge. */
 .rc-home .rc-content-row { display: block; }
@@ -605,7 +650,7 @@ body.rc-foldbridge.rc-home {
   .rc-header { padding: 14px 0; }
   .rc-header-inner { grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
   .rc-brand { flex-direction: row; gap: 10px; text-align: left; }
-  .rc-brand-mark, .rc-brand-mark img { width: 120px; }
+  .rc-brand-mark, .rc-brand-mark img { width: 120px; height: 59px; }
   .rc-brand-mark { flex-basis: 120px; }
   .rc-brand-copy { gap: 2px; }
   .rc-brand-copy span { font-size: var(--type-footnote-size); }

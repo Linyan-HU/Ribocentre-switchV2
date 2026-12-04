@@ -28,7 +28,7 @@
   --surfaceMuted: var(--surfaceAlt);
   --borderSubtle: var(--border);
   --textPrimary: #1A1A1A;
-  --textSecondary: #5B5B5B;
+  --textSecondary: #1A1A1A;
   --textMuted: var(--textSecondary);
   --textAccent: #005826;
   --onPrimary: #f4faf5;
@@ -38,7 +38,7 @@
   --radiusPanel: 16px;
   --page-max-width: 1400px;
   --feature-card-max-width: 1344px;
-  --feature-card-width: min(var(--feature-card-max-width), calc(100vw - 40px));
+  --feature-card-width: min(var(--feature-card-max-width), calc(100% - 40px));
   --panel-card-bg: #ffffff;
   --panel-card-border: 1px solid var(--border);
   --panel-card-radius: 38px;

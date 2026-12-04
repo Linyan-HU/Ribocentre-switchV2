@@ -16,8 +16,6 @@
   -webkit-mask: var(--rc-icon) center / contain no-repeat;
   mask: var(--rc-icon) center / contain no-repeat;
 }
-.rc-search button { display: grid; place-content: center; }
-.rc-search .rc-icon { font-size: 20px; }
 .rc-plate-controls .rc-icon { font-size: 16px; }
 .rc-collection-grid > a::after {
   --rc-icon: url("../images/ui/bootstrap-icons/arrow-right.svg");

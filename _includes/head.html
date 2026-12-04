@@ -15,6 +15,7 @@
 {% endif %}
 
   {% assign asset_v = site.time | date: '%s' %}
+  <link rel="preload" as="image" href="{{ '/images/riboswitch-logo.png' | relative_url }}?v={{ asset_v }}">
   <link rel="stylesheet" href="{{ '/css/foldbridge-tokens.css' | relative_url }}?v={{ asset_v }}">
   <link rel="stylesheet" href="{{ '/css/foldbridge-style.css' | relative_url }}?v={{ asset_v }}">
   {% if page.url == '/' %}

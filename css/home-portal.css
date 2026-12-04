@@ -103,7 +103,7 @@ body.rc-foldbridge.rc-home {
 
 .rc-hero-search-icon {
   display: inline-flex;
-  color: #5b6d62;
+  color: #1a1a1a;
   flex-shrink: 0;
   margin-right: 8px;
 }
@@ -118,6 +118,11 @@ body.rc-foldbridge.rc-home {
   background: transparent;
   color: #1a1a1a;
   font-size: var(--type-body-size);
+}
+
+.rc-main .rc-hero-search input[type="search"]::placeholder {
+  color: #1a1a1a;
+  opacity: 0.78;
 }
 
 .rc-main .rc-hero-search input[type="search"]:focus {
@@ -195,7 +200,7 @@ body.rc-foldbridge.rc-home {
 }
 
 .rc-suggest-main span {
-  color: #55635a;
+  color: #1a1a1a;
   font-size: var(--type-footnote-size);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -204,7 +209,7 @@ body.rc-foldbridge.rc-home {
 
 .rc-suggest-meta {
   font-size: var(--type-footnote-size);
-  color: #6b7a70;
+  color: #1a1a1a;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -539,7 +544,10 @@ body.rc-foldbridge.rc-home {
   margin: 0 0 14px;
   font-size: var(--type-body-size);
   line-height: 1.65;
-  color: var(--textSecondary);
+  color: var(--textPrimary);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .rc-about-term {
